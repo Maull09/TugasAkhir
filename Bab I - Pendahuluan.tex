@@ -1,0 +1,70 @@
+% ============================================================================================
+% BAB I PENDAHULUAN
+% ============================================================================================
+\chapter{PENDAHULUAN}
+\label{chap:pendahuluan}
+
+\section{Latar Belakang}
+
+Kemajuan kecerdasan buatan (\textit{Artificial Intelligence}, AI) saat ini didorong oleh perkembangan pesat \textit{Large Language Models} (LLM) seperti \textit{ChatGPT}, \textit{Gemini}, \textit{DeepSeek}, dan \textit{Claude}. LLM didefinisikan sebagai sistem komputasi yang dilatih pada korpus data teks berskala masif untuk mengenali pola bahasa dan menghasilkan respons yang koheren \parencite{brown2020language, zhao2023survey}. Generasi terbaru dari model ini tidak hanya memberikan jawaban akhir, tetapi juga mulai menampilkan proses \textit{reasoning} internal, yang sering disebut sebagai \textit{chain of thought}, untuk menunjukkan langkah-langkah logis sistem dalam memproses informasi sebelum menyusun respons akhir \parencite{wei2022chain}.
+
+Dalam kajian interaksi manusia dan komputer (\textit{Human–Computer Interaction}, HCI), dinamika hubungan antara pengguna dan sistem AI sangat dipengaruhi oleh aspek kepercayaan (\textit{trust}) dan keterpahaman (\textit{understandability}). Penelitian terdahulu, seperti \textcite{bussone2015role}, menunjukkan bahwa penyediaan penjelasan dapat meningkatkan kepercayaan pengguna, namun juga membawa risiko timbulnya kepercayaan berlebih (\textit{overtrust}) terhadap sistem yang mungkin salah. Kajian lanjutan membedakan kepercayaan ini menjadi dua dimensi: \textit{attitudinal trust} (keyakinan subjektif terhadap sistem) dan \textit{behavioral reliance} (keputusan nyata untuk bergantung pada saran sistem) \parencite{scharowski2023, leichtmann2023}.
+
+Dalam ranah \textit{Explainable Artificial Intelligence} (XAI), paradigma pengembangan telah bergeser dari pendekatan yang berpusat pada algoritma (\textit{model-centered}) menuju pendekatan yang berpusat pada manusia. Kerangka kerja seperti \textit{Human- Centered eXplainable AI} (HCXAI) dan antarmuka penjelasan (\textit{Explanation User Interfaces}, XUI) menekankan bahwa transparansi AI harus dirancang agar relevan dengan konteks kognitif pengguna untuk mendukung pengambilan keputusan yang akurat, bukan sekadar memaparkan proses teknis \parencite{liao2023roadmap, cappuccio2025}.
+
+Saat ini, berbagai platform LLM menerapkan prinsip transparansi tersebut dengan strategi desain yang beragam. Beberapa platform menampilkan \textit{reasoning} secara terbuka dan bertahap (\textit{streaming}) sejak awal interaksi, sementara platform lain menyembunyikannya di balik indikator proses seperti ``\textit{Thinking...}'' atau menyajikannya sebagai opsi yang dapat diperluas (\textit{expandable}). Variasi ini menegaskan bahwa representasi \textit{reasoning} bukan sekadar fitur teknis model, melainkan bagian dari strategi komunikasi antarmuka yang memengaruhi pengalaman pengguna.
+
+Perbedaan presentasi tersebut berdampak pada persepsi pengguna. \textcite{sharma2024whywouldyousuggest} menemukan bahwa sekadar adanya elemen \textit{reasoning} dapat meningkatkan persepsi kecerdasan sistem, terlepas dari apakah pengguna membaca isinya secara mendalam. Namun, \textcite{chen2025revealingreasoning} memperingatkan adanya \textit{crowding-out effect}, di mana penjelasan yang terlalu meyakinkan dapat membuat pengguna mengabaikan penilaian kritis mereka sendiri. Masalah semakin kompleks ketika mempertimbangkan temuan \textcite{turpin2023lmdonotthink} bahwa \textit{reasoning} yang dihasilkan LLM bisa jadi \textit{unfaithful} terhadap proses internal model yang sebenarnya, namun tetap terdengar logis dan persuasif bagi manusia.
+
+Fenomena ini menunjukkan bahwa rancangan tampilan \textit{reasoning} (UI) dan kualitas isi \textit{reasoning} (konten) merupakan dua faktor krusial yang membentuk kepercayaan pengguna. Kombinasi antara tampilan yang meyakinkan dan konten yang mungkin halusinatif menciptakan dinamika psikologis yang perlu dipahami lebih dalam. Oleh karena itu, penelitian ini bertujuan untuk mengkaji pengaruh interaksi antara konten \textit{reasoning} dan tampilan \textit{reasoning} terhadap persepsi serta perilaku kepercayaan pengguna melalui pendekatan eksperimental yang terukur.
+\section{Rumusan Masalah}
+
+Berdasarkan latar belakang tersebut, penelitian ini merumuskan pertanyaan sebagai berikut.
+\begin{enumerate}
+    \item Bagaimana keberadaan penalaran (\textit{presence of reasoning}) memengaruhi kepercayaan pengguna?
+    \item Bagaimana visibilitas penalaran (\textit{visibility of reasoning}) memengaruhi perhatian pengguna?
+    \item Bagaimana persepsi kualitas penalaran (\textit{perceived quality of reasoning}) memengaruhi kepercayaan pengguna?
+    \item Bagaimana pola interaksi pengguna dan apakah pengguna benar-benar membaca penalaran tersebut?
+\end{enumerate}
+
+\section{Tujuan Penelitian}
+
+Penelitian ini bertujuan untuk:
+\begin{enumerate}
+    \item Merancang eksperimen yang mampu menampilkan variasi isi dan tampilan penalaran secara terkontrol.
+    \item Melaksanakan eksperimen untuk mengukur pengaruh variasi penalaran terhadap persepsi kepercayaan, keterpahaman, dan transparansi pengguna.
+    \item Menganalisis hubungan antara transparansi penalaran dan perilaku kepercayaan pengguna.
+\end{enumerate}
+
+\section{Batasan Masalah}
+
+Penelitian ini dibatasi oleh hal-hal berikut.
+\begin{enumerate}
+    \item Fokus penelitian terletak pada persepsi dan perilaku pengguna, bukan pada peningkatan kinerja atau akurasi model AI.
+    \item Interaksi dilakukan dalam bentuk teks dengan tampilan penalaran berbasis teks tanpa melibatkan visualisasi atau suara.
+    \item Variabel yang dimanipulasi terbatas pada dua dimensi utama, yaitu isi penalaran (\textit{faithful} dan \textit{persuasive}) serta tampilan penalaran (\textit{visible}, \textit{reveal}, \textit{placeholder}, atau tanpa penalaran).
+\end{enumerate}
+
+\section{Metodologi Penelitian}
+
+Penelitian ini menggunakan pendekatan eksperimen kuantitatif untuk menilai pengaruh variasi konten dan tampilan penalaran (\textit{reasoning}) terhadap kepercayaan pengguna. Tahapan penelitian disusun secara sistematis sebagai berikut.
+
+\begin{enumerate}
+    \item Studi literatur \\
+    Tahap ini melibatkan penelusuran dan pengkajian referensi terkait interaksi manusia dan komputer, khususnya aspek kepercayaan pada sistem AI. Teori-teori yang relevan dikaji untuk mendasari perumusan masalah serta penentuan variabel penelitian yang akan diukur.
+
+    \item Merancang desain eksperimen \\
+    Perancangan dilakukan dengan menyusun skenario interaksi dan menetapkan variabel yang dimanipulasi, yaitu isi dan tampilan penalaran. Desain ini disusun untuk memastikan bahwa setiap variasi kondisi dapat dibandingkan dampaknya terhadap persepsi dan perilaku pengguna.
+
+    \item Pembangunan instrumen interaktif \\
+    Tahap ini berfokus pada pengembangan teknis sistem eksperimen berbasis web. Platform dirancang untuk memfasilitasi interaksi menyerupai \textit{chatbot} nyata, mampu menampilkan manipulasi konten dan antarmuka secara dinamis, serta dilengkapi modul pencatatan otomatis (\textit{logging}) untuk merekam perilaku pengguna.
+
+    \item Persiapan eksperimen \\
+    Tahap ini mencakup penyusunan protokol etika penelitian dan mekanisme rekrutmen partisipan. Uji coba awal (\textit{pilot test}) dilakukan pada tahap ini untuk memvalidasi fungsionalitas instrumen dan memastikan alur pengumpulan data berjalan stabil tanpa kendala teknis.
+
+    \item Pelaksanaan eksperimen \\
+    Partisipan melakukan interaksi dengan sistem sesuai dengan skenario tugas yang telah ditetapkan. Pada tahap ini, dilakukan pengumpulan data yang meliputi penilaian subjektif pengguna terhadap respons sistem serta pencatatan otomatis perilaku interaksi selama sesi berlangsung.
+
+    \item Analisis data \\
+    Data yang terkumpul diolah menggunakan metode statistik untuk mendapatkan pemahaman mengenai hasil eksperimen. Analisis dilakukan untuk menginterpretasi pola hubungan antara variasi penalaran yang ditampilkan dengan tingkat kepercayaan dan keterpahaman pengguna.
+\end{enumerate}

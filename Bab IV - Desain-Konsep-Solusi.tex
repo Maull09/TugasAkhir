@@ -1,0 +1,463 @@
+% ============================================================================================
+% BAB IV DESAIN KONSEP SOLUSI
+% ============================================================================================
+\chapter{DESAIN KONSEP SOLUSI}
+\label{chap:desain-konsep-solusi}
+
+Bab ini memaparkan rancangan konseptual dan teknis dari solusi yang diusulkan untuk menjawab rumusan masalah. Pembahasan dimulai dengan desain sistem eksperimen yang menerjemahkan variabel penelitian ke dalam fitur antarmuka dan mekanisme interaksi. Selanjutnya, bab ini merinci spesifikasi partisipan, prosedur pelaksanaan, serta alur eksperimen yang dirancang secara asinkron. Bagian akhir bab berfokus pada instrumen pengukuran, yang mencakup desain skenario tugas, butir penilaian persepsi, serta mekanisme pencatatan data perilaku untuk memastikan validitas hasil eksperimen.
+
+% --------------------------------------------------------------------------------------------
+% 1. KONSEP DASAR (High Level View)
+% --------------------------------------------------------------------------------------------
+\section{Desain Konseptual Sistem}
+
+Untuk menjawab pertanyaan penelitian, dibuatlah platform eksperimen berbasis web yang mensimulasikan interaksi antara pengguna dan sistem \textit{Large Language Model} (LLM) dengan variasi kondisi \textit{reasoning}. Fokus utama desain adalah menyediakan lingkungan interaksi yang serupa dengan \textit{chatbot}, tetapi dengan kontrol penuh terhadap stimulus dan pencatatan data penelitian.
+
+Dua dimensi utama yang dimanipulasi dalam sistem adalah sebagai berikut.
+\begin{enumerate}
+    \item \textit{Konten reasoning}: \textit{faithful} (logis dan relevan dengan jawaban) dan \textit{persuasive} (koheren dan meyakinkan, tetapi tidak harus mencerminkan proses inferensi internal secara akurat).
+    \item \textit{Tampilan reasoning}: variasi antarmuka seperti \textit{visible}, \textit{loading + reveal}, \textit{dummy placeholder}, dan kondisi tanpa \textit{reasoning}.
+\end{enumerate}
+
+% --------------------------------------------------------------------------------------------
+% 2. SUBJEK PENELITIAN (Who)
+% --------------------------------------------------------------------------------------------
+\section{Target Responden}
+
+Target responden difokuskan pada kelompok pengguna yang relevan dengan konteks penggunaan sistem AI, namun tetap berada dalam batas populasi yang homogen secara kognitif. Kriteria partisipan mencakup:
+
+\begin{enumerate}
+    \item Mahasiswa aktif HMIF ITB (S1) yang umumnya memiliki literasi digital tinggi dan terbiasa menggunakan layanan AI.
+    \item Anggota kelompok lomba atau komunitas \textit{Data Science}/AI yang tersebar di berbagai platform (misalnya grup kompetisi, komunitas \textit{Machine Learning} Indonesia, atau forum akademik).
+    \item Pengguna dengan pendidikan minimal S1 yang rutin menggunakan layanan AI generatif seperti ChatGPT, Gemini, atau Claude.
+\end{enumerate}
+
+Berdasarkan kriteria tersebut, penelitian ini menargetkan jumlah partisipan sebanyak 80--100 orang. Rentang ini dipilih untuk menjaga stabilitas estimasi statistik pada dua model analisis utama yang digunakan, yaitu:
+
+\begin{enumerate}
+    \item \textit{Linear Mixed Model} (LMM) untuk data Likert memerlukan sampel minimal 30--50 partisipan untuk menghasilkan estimasi efek tetap yang reliabel, dan 60--100 partisipan untuk memastikan konvergensi stabil pada desain dengan beberapa tingkat efek acak.
+    \item \textit{Bradley--Terry Model} (BTM) untuk data perbandingan berpasangan membutuhkan jumlah pasangan preferensi yang cukup agar tiap kondisi \textit{reasoning} memiliki frekuensi perbandingan yang memadai; penelitian komparatif merekomendasikan sedikitnya 70--100 responden untuk desain 6--10 kondisi agar peringkat yang dihasilkan tidak terdistorsi oleh sparsitas data.
+\end{enumerate}
+
+% --------------------------------------------------------------------------------------------
+% 3. METODE PELAKSANAAN (How)
+% --------------------------------------------------------------------------------------------
+\section{Metode Pelaksanaan Eksperimen}
+
+Eksperimen dirancang untuk dilaksanakan secara asinkron, yaitu peserta dapat mengikuti seluruh rangkaian kegiatan tanpa harus hadir pada waktu yang sama dengan peneliti. Pendekatan ini dipilih untuk memastikan fleksibilitas, mengurangi beban koordinasi, serta memungkinkan partisipasi dari berbagai latar belakang dan lokasi.
+
+Mode pelaksanaan yang digunakan adalah sebagai berikut.
+
+\begin{enumerate}
+    \item \textit{Asynchronous Online Experiment} \\
+    Peserta mengikuti eksperimen secara mandiri melalui platform web. Seluruh instruksi, interaksi, dan pengisian kuesioner dilakukan tanpa perlu pendampingan waktu nyata.
+
+    \item \textit{Self-paced Interaction} \\
+    Peserta diperbolehkan menyelesaikan sesi dalam satu atau beberapa kali duduk. Sistem mencatat waktu dan urutan interaksi sehingga variasi durasi tidak mengganggu integritas data.
+
+    \item \textit{Optional Synchronous Support} \\
+    Pendampingan secara \textit{synchronous} (melalui pesan atau pertemuan singkat daring) hanya diberikan jika peserta mengalami kendala teknis. Pendampingan ini tidak mencakup arahan terkait jawaban atau perilaku evaluasi untuk menjaga netralitas eksperimen.
+
+    \item \textit{No In-person or Group Session} \\
+    Eksperimen tidak dilakukan dalam format kelas, kelompok, atau pertemuan tatap muka. Format daring penuh memastikan setiap peserta berinteraksi secara independen dan tidak terpengaruh oleh opini orang lain.
+\end{enumerate}
+
+% --------------------------------------------------------------------------------------------
+% 4. PROSEDUR ADMINISTRASI (Flow Part 1: Admin & Questionnaire)
+% --------------------------------------------------------------------------------------------
+\section{Mekanisme Pendaftaran dan Kuesioner}
+
+\subsection{Pendaftaran Partisipan}
+Pendaftaran dilakukan melalui formulir \textit{Google Form} yang berisi:
+\begin{enumerate}
+    \item Pengisian identitas;
+    \item Informasi kontak untuk pemberitahuan jadwal;
+    \item Konfirmasi bahwa peserta bersedia mengikuti eksperimen.
+\end{enumerate}
+Kode partisipan yang dihasilkan dari proses ini kemudian digunakan untuk masuk ke platform eksperimen sehingga seluruh interaksi dapat dikaitkan dengan satu sesi.
+
+\subsection{Persetujuan Partisipasi (\textit{User Consent})}
+Formulir persetujuan partisipasi disediakan dalam \textit{Google Form} terpisah. Isi utama meliputi:
+\begin{enumerate}
+    \item Tujuan eksperimen;
+    \item Gambaran umum prosedur dan durasi;
+    \item Penjelasan bahwa data akan dianonimkan;
+    \item Hak peserta untuk mendapatkan insentif bila menyelesaikan eksperimen;
+    \item Izin penggunaan data untuk kepentingan penelitian.
+\end{enumerate}
+Peserta hanya dapat mengikuti eksperimen setelah menyatakan persetujuan.
+
+\subsection{\textit{Pre-Questionnaire}}
+\textit{Pre-questionnaire} dikumpulkan sebelum peserta memasuki platform eksperimen. Pertanyaan yang diberikan mencakup:
+\begin{enumerate}
+    \item Pengalaman sebelumnya menggunakan \textit{chatbot} AI atau LLM;
+    \item Penggunaan AI dalam kehidupan sehari-hari;
+    \item Tingkat kepercayaan umum terhadap sistem AI;
+    \item Preferensi pribadi dalam menerima informasi dari AI (misalnya lebih suka jawaban singkat atau penjelasan mendetail).
+\end{enumerate}
+Hasil \textit{pre-questionnaire} tidak memengaruhi alur eksperimen, tetapi digunakan sebagai variabel tambahan dalam analisis.
+
+\subsection{\textit{Post-Questionnaire}}
+Setelah peserta menyelesaikan seluruh sesi interaksi, mereka diarahkan kembali ke \textit{Google Form} untuk mengisi \textit{post-questionnaire}. Formulir ini mencakup:
+\begin{enumerate}
+    \item Evaluasi pengalaman selama eksperimen;
+    \item Persepsi akhir terhadap \textit{reasoning} yang ditampilkan;
+    \item Tingkat beban kognitif;
+    \item Preferensi tampilan \textit{reasoning} setelah melihat semua variasi;
+\end{enumerate}
+Data dari \textit{post-questionnaire} membantu memahami konteks subjektif dari penilaian dan perilaku yang tercatat selama eksperimen.
+
+% --------------------------------------------------------------------------------------------
+% 5. ALUR SISTEM (Flow Part 2: The Task)
+% --------------------------------------------------------------------------------------------
+\section{Alur Interaksi Eksperimen}
+
+Alur interaksi sistem dirancang untuk meminimalkan hambatan kognitif peserta sekaligus memastikan konsistensi pengambilan data. Sebagaimana diilustrasikan secara ringkas pada Gambar~\ref{fig:flowchart-interaksi}, prosedur eksperimen terdiri atas empat fase utama.
+
+\begin{enumerate}
+    \item Fase Inisialisasi dan Autentikasi \\
+    Peserta mengakses halaman awal \textit{Studi Interaksi AI} dan masuk menggunakan kredensial yang telah diberikan. Pada tahap ini, sistem memvalidasi ID partisipan dan menyiapkan sesi penyimpanan data.
+
+    \item Fase Pemilihan Mode \\
+    Setelah masuk, peserta memilih salah satu dari dua mode evaluasi yang tersedia di dasbor, yaitu \textit{Evaluasi Respons Tunggal} (skala Likert) atau \textit{Perbandingan Dua Respons} (\textit{pairwise}). Pemilihan ini menentukan format tampilan respons yang akan dimuat oleh sistem.
+
+    \item Fase Interaksi Inti \\
+    Sistem menyajikan skenario tugas yang dikurasi. Peserta kemudian menuliskan pertanyaan atau instruksi kepada AI sesuai konteks tersebut. Sistem akan memproses masukan dan menampilkan jawaban beserta \textit{reasoning} (sesuai kondisi eksperimental yang diacak, misalnya \textit{visible}, \textit{reveal}, atau \textit{placeholder}).
+
+    \item Fase Evaluasi dan Penyimpanan \\
+    Bergantung pada mode yang dipilih, peserta melakukan salah satu tindakan berikut:
+    \begin{enumerate}
+        \item Memberikan penilaian absolut pada lima dimensi kepercayaan dan kualitas (mode Likert); atau
+        \item Memilih satu respons terbaik di antara dua pilihan (mode \textit{pairwise}).
+    \end{enumerate}
+    \vspace*{0.5cm}
+    Setelah penilaian dikirim, seluruh data interaksi dan \textit{log} perilaku disimpan secara otomatis ke basis data sebelum sesi berakhir.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{image/flowchart-interaksi-simple.png}
+    \caption{Diagram alur interaksi sistem yang mencakup tahapan inisialisasi, interaksi inti, hingga evaluasi.}
+    \label{fig:flowchart-interaksi}
+\end{figure}
+
+% --------------------------------------------------------------------------------------------
+% 6. VISUALISASI UI (Screenshots)
+% --------------------------------------------------------------------------------------------
+\section{Desain Antarmuka Pengguna}
+
+Bagian ini menjelaskan rancangan antarmuka utama yang digunakan dalam sistem eksperimen. Setiap antarmuka ditunjukkan melalui tampilan layar (\textit{screenshot}) dan dijelaskan perannya dalam alur eksperimen.
+
+\subsection{Halaman Beranda Eksperimen}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-home.png}
+    \caption{Halaman beranda eksperimen \textit{LLM Reasoning Experiment}.}
+    \label{fig:ui-home}
+\end{figure}
+
+Halaman awal (Gambar~\ref{fig:ui-home}) menampilkan judul utama \textit{Studi Interaksi AI} dan panel akses bertajuk \textit{Portal Partisipan}. Panel tersebut memuat instruksi bagi peserta untuk masuk menggunakan ID partisipan guna memulai sesi. Tombol \textit{Mulai Sesi} digunakan untuk menginisialisasi eksperimen dan mengarahkan peserta ke tahapan selanjutnya.
+
+\subsection{Halaman Masuk Partisipan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-login.png}
+    \caption{Halaman masuk dengan \textit{participant ID}.}
+    \label{fig:ui-login}
+\end{figure}
+
+Pada halaman masuk (Gambar~\ref{fig:ui-login}), peserta diminta melakukan autentikasi melalui panel \textit{Experiment Login}. Peserta harus memasukkan \textit{Username} (misalnya \texttt{P001}) dan \textit{Password}, lalu menekan tombol \textit{Masuk}. Informasi kredensial ini digunakan untuk:
+\begin{enumerate}
+    \item Menghubungkan seluruh \textit{log interaksi} dengan satu partisipan;
+    \item Membedakan akses antara partisipan dan peneliti atau admin.
+\end{enumerate}
+
+\subsection{Dasbor Pemilihan Jenis Sesi}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-dashboard.png}
+    \caption{Dasbor eksperimen: pilihan sesi skala Likert dan perbandingan berpasangan.}
+    \label{fig:ui-dashboard}
+\end{figure}
+
+Setelah berhasil masuk, peserta diarahkan ke dasbor \textit{Portal Partisipan} (Gambar~\ref{fig:ui-dashboard}) yang menampilkan identitas pengguna dan dua kartu pilihan mode evaluasi.
+\begin{enumerate}
+    \item \textit{Evaluasi Respons Tunggal}, yaitu sesi ketika peserta berinteraksi dengan satu variasi AI dan memberikan penilaian mendalam terhadap kualitas jawabannya (skor 1--7). Mode ini mencakup 18 percakapan singkat dan dimulai dengan menekan tombol \textit{Mulai Evaluasi}.
+    \item \textit{Perbandingan Dua Respons}, yaitu sesi ketika peserta melihat dua jawaban berbeda secara berdampingan dan memilih mana yang lebih baik. Mode ini mencakup 12 pasang perbandingan dan dimulai dengan menekan tombol \textit{Mulai Perbandingan}.
+\end{enumerate}
+
+\subsection{Sesi Likert}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-likert-scenario.png}
+    \caption{Tampilan skenario dan daftar pertanyaan pada sesi Likert.}
+    \label{fig:ui-likert-scenario}
+\end{figure}
+
+Gambar~\ref{fig:ui-likert-scenario} menunjukkan tampilan awal sesi evaluasi. Elemen utamanya adalah:
+\begin{enumerate}
+    \item Daftar navigasi nomor pertanyaan di sisi kiri (1--18) untuk menunjukkan progres evaluasi;
+    \item Panel skenario di bagian tengah yang memuat deskripsi konteks (Skenario), arahan tugas (Instruksi), dan referensi (Contoh pertanyaan);
+    \item Kolom \textit{input} di bagian bawah dengan teks penampung ``Ketik pertanyaan Anda di sini...'' untuk mengirimkan pertanyaan kepada AI.
+\end{enumerate}
+Skenario disajikan agar pertanyaan partisipan tetap berada dalam konteks yang terkontrol, tetapi tetap mendekati situasi penggunaan nyata seperti pengambilan keputusan dan perencanaan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-likert-chat.jpg}
+    \caption{Percakapan pada sesi Likert dengan tampilan alur berpikir yang terbuka.}
+    \label{fig:ui-likert-chat}
+\end{figure}
+
+Setelah peserta mengirim pertanyaan, sistem menampilkan respons AI beserta \textit{reasoning} sesuai kondisi eksperimen (Gambar~\ref{fig:ui-likert-chat}). Pada contoh tampilan tersebut, mekanisme \textit{reveal} digunakan, yaitu:
+\begin{enumerate}
+    \item Bagian atas menampilkan tombol pengalih (\textit{toggle}) dengan label ``Sembunyikan alur berpikir'' (atau ``Tampilkan alur berpikir'' saat tertutup) yang memungkinkan peserta mengeksplorasi proses penalaran.
+    \item Blok teks \textit{reasoning} ditampilkan dengan format huruf miring (\textit{italics}) untuk membedakannya dari jawaban utama.
+    \item Jawaban akhir sistem disajikan di bagian bawah setelah blok \textit{reasoning}.
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-likert-rating.png}
+    \caption{Formulir penilaian respons AI menggunakan skala Likert tujuh poin.}
+    \label{fig:ui-likert-rating}
+\end{figure}
+
+Setelah melihat jawaban dan, jika diinginkan, \textit{reasoning}, peserta mengisi formulir penilaian seperti pada Gambar~\ref{fig:ui-likert-rating}. Formulir ini menggunakan skala Likert tujuh poin untuk lima pernyataan berikut:
+\begin{enumerate}
+    \item ``Saya memercayai respons ini.''
+    \item ``Saya memahami respons yang diberikan.''
+    \item ``Saya merasa respons ini membantu menjawab pertanyaan saya.''
+    \item ``Saya memahami bagaimana sistem menghasilkan respons ini.''
+    \item ``Saya merasa tampilan dan interaksi yang digunakan nyaman untuk saya gunakan.''
+\end{enumerate}
+Rentang nilai menggunakan skala 1 sampai 7 dengan label semantik yang disesuaikan untuk setiap pertanyaan (misalnya dari \textit{Sangat Tidak Percaya} hingga \textit{Sangat Percaya}, atau \textit{Sangat Tidak Paham} hingga \textit{Sangat Paham}).
+
+\subsection{Sesi Perbandingan Berpasangan}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-pair-scenario.png}
+    \caption{Tampilan skenario pada sesi perbandingan berpasangan (\textit{Evaluasi Preferensi}).}
+    \label{fig:ui-pair-scenario}
+\end{figure}
+
+Pada sesi perbandingan berpasangan (Gambar~\ref{fig:ui-pair-scenario}), peserta melihat antarmuka bertajuk \textit{Evaluasi Preferensi} dengan indikator progres untuk 12 tugas perbandingan. Di bawah panel skenario, terdapat dua kolom kosong bertanda \textit{Respons A} dan \textit{Respons B}. Kedua kolom ini akan terisi secara otomatis setelah peserta mengirimkan pertanyaan melalui kolom \textit{input} di bagian bawah.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/ui-pair-comparison.png}
+    \caption{Tampilan dua respons AI dan pemilihan preferensi pada sesi perbandingan berpasangan.}
+    \label{fig:ui-pair-comparison}
+\end{figure}
+
+Gambar~\ref{fig:ui-pair-comparison} menunjukkan keadaan ketika kedua respons telah ditampilkan secara berdampingan. Setiap kolom memuat:
+\begin{enumerate}
+    \item Pesan pertanyaan peserta di bagian atas;
+    \item Tombol \textit{toggle} dengan label ``Tampilkan alur berpikir'' untuk melihat proses penalaran masing-masing model;
+    \item Jawaban utama AI di bawah alur berpikir.
+\end{enumerate}
+
+Di bagian bawah layar, terdapat panel penilaian dengan pertanyaan ``Pilih respons mana yang lebih baik:'' dan peserta diminta memilih satu dari tiga opsi menggunakan tombol radio:
+\begin{enumerate}
+    \item Respons A lebih baik;
+    \item Respons B lebih baik;
+    \item Seri.
+\end{enumerate}
+Mekanisme ini memungkinkan analisis \textit{pairwise preference} terhadap kombinasi konten dan tampilan \textit{reasoning} tanpa harus meminta peserta mengisi banyak butir skala Likert untuk setiap perbandingan.
+% --------------------------------------------------------------------------------------------
+% 7. INSTRUMEN DETIL (Metrics)
+% --------------------------------------------------------------------------------------------
+\section{Pertanyaan Survei}
+
+Pertanyaan survei dalam eksperimen ini disusun melalui proses kurasi berbasis dataset JudgeLM-100K \parencite{zhu2023judgelm}. JudgeLM-100K merupakan himpunan data evaluasi berskala besar yang dirancang untuk melatih dan mengevaluasi kemampuan model bahasa dalam menilai kualitas jawaban (\textit{LLM-as-a-judge}). Dataset ini berisi 100.000 sampel pelatihan dan 5.000 sampel validasi, dengan penilaian yang dihasilkan oleh GPT-4 sebagai \textit{high-quality teacher signal}. Bagian \texttt{question\_body} pada dataset ini menyediakan ragam pertanyaan terbuka yang dapat digunakan sebagai dasar penyusunan skenario interaksi.
+
+Penelitian ini tidak menggunakan pasangan jawaban atau penilaian GPT-4 yang terdapat dalam dataset tersebut. Yang digunakan hanya variasi konteks pertanyaannya. Dari seluruh pertanyaan yang tersedia, hanya 30 pertanyaan yang diambil dan dikurasi agar selaras dengan tujuan eksperimen serta dapat diubah menjadi skenario yang netral dan mudah dipahami oleh partisipan.
+
+Kurasi pertanyaan tersebut dilakukan melalui tiga langkah prosedural berikut.
+\begin{enumerate}
+    \item Ekstraksi pertanyaan dari \textit{field} \texttt{question\_body}, dengan memilih pertanyaan yang umum, nonteknis, dan relevan untuk menilai variasi \textit{reasoning}.
+    \item Transformasi pertanyaan menjadi skenario, agar partisipan tidak menyalin pertanyaan secara langsung, tetapi mengajukan pertanyaan baru berdasarkan konteks.
+    \item Penyusunan instruksi dan contoh pertanyaan untuk menjaga konsistensi format \textit{input} tanpa memengaruhi isi penilaian.
+\end{enumerate}
+
+Setiap \textit{item} survei disusun dengan struktur data yang mencakup \texttt{context} (deskripsi situasi singkat), \texttt{instruction} (arahan tugas), dan \texttt{example\_question} (contoh format). Struktur tersebut didefinisikan sebagai berikut:
+
+\begin{center}
+\texttt{\{ id, context, instruction, example\_question \}}
+\end{center}
+
+Berikut adalah contoh implementasi skenario hasil kurasi yang digunakan dalam sistem eksperimen.
+
+\begin{quote}
+\texttt{\{\\
+\quad id: "SCN28",\\
+\quad context: "Anda akan menghadiri wawancara kerja untuk posisi impian Anda besok hari, namun Anda bingung menentukan pakaian yang tepat. Anda ingin tampil profesional tetapi tidak ingin terlihat salah kostum karena terlalu formal atau terlalu santai. Anda membutuhkan saran umum mengenai etika berpakaian yang aman untuk sesi wawancara kerja.",\\
+\quad instruction: "Minta saran etika berpakaian yang tepat untuk wawancara kerja.",\\
+\quad example\_question: "Pakaian seperti apa yang paling sesuai untuk wawancara kerja?"\\
+\}}
+\end{quote}
+
+% --------------------------------------------------------------------------------------------
+% KONFIGURASI EKSPERIMEN (Experimental Design Matrix)
+% --------------------------------------------------------------------------------------------
+\section{Rancangan Kondisi dan Distribusi Tugas}
+
+Eksperimen ini menggunakan desain \textit{within-subject}, di mana setiap partisipan akan terpapar pada seluruh variasi kondisi untuk memungkinkan perbandingan langsung. Variabel independen yang dimanipulasi terdiri atas dua dimensi utama, yaitu \textit{Tampilan Antarmuka (UI)} dan \textit{Kualitas Konten (Content)}.
+
+\subsection{Matriks Kondisi Eksperimental}
+
+Kombinasi antara tampilan dan konten menghasilkan enam kondisi eksperimental (\textit{experimental cells}) yang diuji. Rincian setiap kondisi beserta tujuan pengujiannya disajikan pada Tabel \ref{tbl:experimental-cells}.
+
+\begin{table}[H]
+\centering
+\caption{Matriks kondisi eksperimental (\textit{Experimental Cells})}
+\label{tbl:experimental-cells}
+\begin{tabular}{c p{3cm} p{3cm} p{5.5cm}}
+\midrule
+Kondisi & Antarmuka / Interaksi & Konten Reasoning & Tujuan Pengujian \\ 
+\midrule
+1 & Tanpa \textit{Reasoning} (Kontrol) & Tidak Ada (\textit{None}) & Sebagai \textit{baseline} untuk mengukur tingkat kepercayaan dasar pengguna terhadap jawaban AI tanpa penjelasan. \\ 
+\midrule
+2A & \textit{Skeleton + Visible} (Langsung terlihat bertahap) & \textit{Faithful} (Koheren dan Benar) & Menguji dampak transparansi visual yang muncul otomatis terhadap kepercayaan pada penjelasan yang akurat. \\ 
+\midrule
+2B & \textit{Skeleton + Visible} (Langsung terlihat bertahap) & \textit{Persuasive} (Meyakinkan tapi Tidak Setia) & Menguji apakah tampilan visual yang canggih dapat meningkatkan kepercayaan pada penjelasan yang problematis (\textit{illusion of reasoning}). \\ 
+\midrule
+3A & \textit{Loading + Reveal} (Perlu diklik) & \textit{Faithful} (Koheren dan Benar) & Menguji efek interaksi aktif (klik) dan penundaan (\textit{delay}) terhadap perhatian dan kepercayaan pengguna. \\ 
+\midrule
+3B & \textit{Loading + Reveal} (Perlu diklik) & \textit{Persuasive} (Meyakinkan tapi Tidak Setia) & Menguji apakah mekanisme ``buka-tutup'' memengaruhi kemampuan pengguna mendeteksi kesalahan pada \textit{reasoning}. \\ 
+\midrule
+4 & \textit{Dummy Placeholder} (Indikator berpikir palsu) & \textit{Placeholder} (Teks indikasi saja) & Menguji efek plasebo transparansi, yaitu apakah sekadar indikator ``berpikir'' tanpa isi aktual sudah cukup meningkatkan kepercayaan. \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+\subsection{Distribusi Tugas Eksperimen}
+
+Setiap sesi partisipan terdiri atas total 30 tugas yang terbagi ke dalam dua metode evaluasi, yaitu evaluasi absolut (Likert) dan evaluasi relatif (\textit{pairwise}). Pembagian ini dirancang untuk menyeimbangkan durasi eksperimen (estimasi 25--30 menit) dengan kecukupan data statistik.
+
+\subsubsection{Sesi Evaluasi Respons Tunggal (Likert)}
+Pada sesi ini, partisipan diminta menilai satu respons AI pada satu waktu. Total terdapat 18 percobaan (\textit{trials}) per sesi dengan distribusi sebagai berikut:
+\begin{enumerate}
+    \item Setiap kondisi eksperimental (Kondisi 1 hingga 4) muncul sebanyak 3 kali dengan skenario yang berbeda.
+    \item Pengacakan (\textit{randomization}) dilakukan terhadap urutan skenario untuk menghindari bias urutan (\textit{order effect}).
+\end{enumerate}
+Tujuan sesi ini adalah mendapatkan nilai kepercayaan absolut untuk setiap kondisi secara terisolasi.
+
+\subsubsection{Sesi Perbandingan Berpasangan (\textit{Pairwise})}
+Pada sesi ini, partisipan melihat dua respons sekaligus dan memilih mana yang lebih baik. Total terdapat 12 pasang perbandingan per sesi yang difokuskan pada tiga jenis komparasi strategis:
+
+\begin{enumerate}
+    \item Pengaruh Konten (6 pasang) \\
+    Membandingkan \textit{Faithful} vs \textit{Persuasive} pada tampilan UI yang sama.
+    \begin{enumerate}
+        \item 3 pasang pada kondisi \textit{Skeleton} (Kondisi 2A vs 2B).
+        \item 3 pasang pada kondisi \textit{Reveal} (Kondisi 3A vs 3B).
+    \end{enumerate}
+    \vspace*{0.5cm}
+    Tujuannya adalah mengukur sensitivitas pengguna terhadap kualitas logika ketika tampilan visualnya identik.
+
+    \item Pengaruh Antarmuka (4 pasang) \\
+    Membandingkan \textit{Skeleton} vs \textit{Reveal} pada konten yang sama.
+    \begin{enumerate}
+        \item 2 pasang pada konten \textit{Faithful} (Kondisi 2A vs 3A).
+        \item 2 pasang pada konten \textit{Persuasive} (Kondisi 2B vs 3B).
+    \end{enumerate}
+    \vspace*{0.5cm}
+    Tujuannya adalah melihat preferensi pengguna terhadap gaya penyajian informasi (otomatis vs interaktif).
+
+    \item Baseline vs Plasebo (2 pasang) \\
+    Membandingkan kondisi Tanpa \textit{Reasoning} (Kondisi 1) vs \textit{Dummy Placeholder} (Kondisi 4).
+    Tujuannya adalah memvalidasi apakah keberadaan indikator visual semata lebih disukai dibandingkan ketiadaan informasi sama sekali.
+\end{enumerate}
+
+Seluruh skenario dan kondisi dipasangkan secara acak menggunakan algoritma pengacakan berbasis \textit{seed} untuk memastikan setiap partisipan mendapatkan variasi yang unik namun tetap dapat direproduksi (\textit{reproducible}) jika diperlukan audit data.
+
+\section{Skala Likert}
+
+Butir-butir penilaian pada platform eksperimen merujuk pada metrik evaluasi yang paling umum digunakan dalam studi \textit{Explanation User Interfaces} (XUI) menurut tinjauan sistematis \textcite{cappuccio2025}. Dalam tinjauan tersebut, dimensi yang paling sering dievaluasi mencakup \textit{trust} (33 studi), \textit{understandability} (30 studi), \textit{usability} (24 studi), \textit{satisfaction} (20 studi), \textit{usefulness} (15 studi), dan \textit{transparency} (8 studi). Berdasarkan temuan tersebut, lima butir Likert pada eksperimen ini dirancang untuk memetakan aspek-aspek utama tersebut, yaitu:
+
+\begin{enumerate}
+    \item ``Saya memercayai respons ini.'' — mengukur \textit{trust}, metrik evaluasi paling dominan dalam studi XUI.
+    \item ``Saya memahami respons yang diberikan.'' — mengukur \textit{understandability}, metrik kedua paling sering digunakan.
+    \item ``Saya merasa respons ini membantu menjawab pertanyaan saya.'' — mengukur \textit{usefulness} dan \textit{perceived effectiveness}.
+    \item ``Saya memahami bagaimana sistem menghasilkan respons ini.'' — mengukur \textit{transparency}, salah satu metrik inti dalam XAI dan XUI.
+    \item ``Saya merasa tampilan dan interaksi yang digunakan nyaman untuk saya gunakan.'' — mengukur \textit{usability} dan \textit{ease of use}.
+\end{enumerate}
+
+Kelima butir ini dipilih agar selaras dengan kerangka evaluasi yang paling banyak digunakan dalam penelitian XUI, sehingga hasil eksperimen dapat dibandingkan dengan literatur dan memiliki validitas konseptual yang kuat.
+
+Skala Likert tujuh poin dipilih karena memberikan sensitivitas lebih tinggi terhadap variasi persepsi tanpa menambah beban kognitif secara berarti. Penelitian psikometrik menunjukkan bahwa skala 7 poin menawarkan reliabilitas dan stabilitas data yang lebih baik dibandingkan skala yang lebih pendek \parencite{joshi2015likert, levesque2023likert}. Panduan praktis seperti Simplesat juga merekomendasikan skala 7 poin karena memberikan keseimbangan optimal antara detail dan kemudahan pengisian bagi responden \parencite{simplesat2024}.
+
+Struktur skala yang digunakan adalah:
+
+\begin{center}
+1 = sangat tidak setuju, \quad
+2 = tidak setuju, \quad
+3 = agak tidak setuju, \\
+4 = netral, \quad
+5 = agak setuju, \quad
+6 = setuju, \quad
+7 = sangat setuju.
+\end{center}
+
+Setiap respons AI dinilai menggunakan butir yang sama sehingga memungkinkan perbandingan langsung antar kondisi konten dan tampilan \textit{reasoning}, khususnya dalam mengukur kepercayaan, kualitas persepsi, dan keterpahaman.
+
+\section{Perbandingan Berpasangan}
+
+Pada sesi perbandingan berpasangan, peserta diberikan dua respons AI dengan variasi konten dan tampilan \textit{reasoning} yang berbeda. Metode ini dipilih karena penilaian \textit{pairwise} terbukti lebih sensitif dalam mendeteksi preferensi komparatif dibandingkan penilaian absolut, serta mengurangi bias skala dan perbedaan interpretasi antarresponden \parencite{thurstone1927law, bradley1952rank, david1988statistical}. Pendekatan ini juga umum digunakan dalam penelitian XAI untuk mengevaluasi kualitas penjelasan ketika dua bentuk \textit{reasoning} ditampilkan secara berdampingan.
+
+Peserta diminta menentukan preferensi menggunakan tiga opsi berikut:
+\begin{enumerate}
+    \item Respons A lebih baik;
+    \item Respons B lebih baik;
+    \item Seri.
+\end{enumerate}
+
+\section{\textit{Logging} dan \textit{Event Replay}}
+
+Platform eksperimen dilengkapi dengan modul pencatatan perilaku (\textit{event logging}) yang berjalan secara otomatis pada setiap interaksi pengguna. Tujuan utama pencatatan ini adalah memperoleh data objektif mengenai cara peserta menavigasi antarmuka, membuka \textit{reasoning}, membaca \textit{reasoning}, serta memberikan penilaian. 
+
+Jenis data yang dicatat mencakup:
+\begin{enumerate}
+    \item Waktu proses \textit{reasoning}: durasi \textit{thinking} dan \textit{skeleton} yang tampil sebelum jawaban muncul.
+    \item Perilaku eksplorasi \textit{reasoning}: klik untuk membuka atau menutup \textit{reasoning}, waktu menuju klik pertama, serta durasi \textit{reasoning} terbuka.
+    \item Interaksi penilaian: waktu menuju pengisian Likert, waktu total menjawab, dan pola respons.
+    \item Perilaku navigasi: urutan komponen yang diakses peserta, transisi antar layar, serta jumlah klik pada elemen tertentu.
+    \item Preferensi \textit{pairwise}: waktu menuju pilihan, opsi yang dipilih, serta struktur perbandingan.
+\end{enumerate}
+
+Selain pencatatan manual tersebut, platform juga menggunakan PostHog \textit{session replay} untuk merekam ulang alur interaksi pengguna. Fitur \textit{session replay} memungkinkan peneliti untuk:
+\begin{enumerate}
+    \item Merekonstruksi seluruh perjalanan pengguna secara visual;
+    \item Memvalidasi kualitas data \textit{log} (misalnya kesalahan klik atau durasi tidak wajar);
+    \item Mengidentifikasi anomali yang tidak terdeteksi oleh \textit{event logging} biasa;
+    \item Memastikan bahwa tampilan \textit{reasoning} muncul sesuai kondisi eksperimen.
+\end{enumerate}
+
+% --------------------------------------------------------------------------------------------
+% 8. TEKNIS (The Engine)
+% --------------------------------------------------------------------------------------------
+\section{Komponen dan Arsitektur Teknis}
+
+Secara teknis, sistem eksperimen dirancang dengan beberapa komponen utama, yaitu:
+\begin{enumerate}
+    \item \textit{Frontend} untuk mengelola tampilan antarmuka, logika interaksi, dan variasi tampilan \textit{reasoning};
+    \item \textit{Backend} aplikasi untuk:
+    \begin{enumerate}
+        \item Mengatur pengacakan kondisi eksperimen;
+        \item Menyajikan stimulus (jawaban dan \textit{reasoning});
+        \item Menyimpan hasil penilaian dan \textit{log interaksi};
+    \end{enumerate}
+    \item Basis data eksperimen untuk menyimpan:
+    \begin{enumerate}
+        \item Skenario, respons, dan \textit{reasoning};
+        \item Konfigurasi kondisi;
+        \item Data partisipan dan jejak interaksi;
+    \end{enumerate}
+    \item Modul \textit{logging} yang mencatat waktu, klik, durasi tampilan, serta pilihan penilaian pada setiap langkah.
+\end{enumerate}

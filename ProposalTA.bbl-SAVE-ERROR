@@ -1,0 +1,1524 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{cms/global//global/global/global}
+    \entry{alansari2024usercentered}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=1724ae308274bd659e4bfdb4cdac0f23}{%
+           family={Al-Ansari},
+           familyi={A\bibinithyphendelim A\bibinitperiod},
+           given={Abdulrahman},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fd88d6973a83a4ed63bb25637cad9191}{%
+           family={Alghamdi},
+           familyi={A\bibinitperiod},
+           given={Ahmed},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{fullhash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{fullhashraw}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{bibnamehash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{authorbibnamehash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{authornamehash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{authorfullhash}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \strng{authorfullhashraw}{d8fcbddda70b1a88fee0f3439e6b9f64}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Human Behavior and Emerging Technologies}
+      \field{title}{User-Centered Evaluation of Explainable Artificial Intelligence: A Systematic Review}
+      \field{volume}{2024}
+      \field{year}{2024}
+      \verb{doi}
+      \verb 10.1155/2024/1234567
+      \endverb
+    \endentry
+    \entry{baayen2008mixed}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=565077aca2e0ab3c1f6f17ba10e34235}{%
+           family={Baayen},
+           familyi={B\bibinitperiod},
+           given={R\bibnamedelima Harald},
+           giveni={R\bibinitperiod\bibinitdelim H\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cc46a6141311731f114918d26d0bc95a}{%
+           family={Davidson},
+           familyi={D\bibinitperiod},
+           given={Douglas\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=360dc0972db106db1f3c633e3c95e02e}{%
+           family={Bates},
+           familyi={B\bibinitperiod},
+           given={Douglas\bibnamedelima M},
+           giveni={D\bibinitperiod\bibinitdelim M\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{46709a47057c53653d4cb572e9460f15}
+      \strng{fullhash}{46709a47057c53653d4cb572e9460f15}
+      \strng{fullhashraw}{46709a47057c53653d4cb572e9460f15}
+      \strng{bibnamehash}{46709a47057c53653d4cb572e9460f15}
+      \strng{authorbibnamehash}{46709a47057c53653d4cb572e9460f15}
+      \strng{authornamehash}{46709a47057c53653d4cb572e9460f15}
+      \strng{authorfullhash}{46709a47057c53653d4cb572e9460f15}
+      \strng{authorfullhashraw}{46709a47057c53653d4cb572e9460f15}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of Memory and Language}
+      \field{number}{4}
+      \field{title}{Mixed-effects modeling with crossed random effects for subjects and items}
+      \field{volume}{59}
+      \field{year}{2008}
+      \field{pages}{390\bibrangedash 412}
+      \range{pages}{23}
+      \verb{doi}
+      \verb 10.1016/j.jml.2007.12.005
+      \endverb
+    \endentry
+    \entry{balog2023explanationbias}{inproceedings}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=bb706bacb251c39d000c0da6d6bd67f7}{%
+           family={Balog},
+           familyi={B\bibinitperiod},
+           given={Krisztian},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e8540899e5fb2d331047484d2771ba7f}{%
+           family={Kutlu},
+           familyi={K\bibinitperiod},
+           given={Mucahid},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{fullhash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{fullhashraw}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{bibnamehash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{authorbibnamehash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{authornamehash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{authorfullhash}{ac37a52314e3a066cb9296909fe54ad3}
+      \strng{authorfullhashraw}{ac37a52314e3a066cb9296909fe54ad3}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Extended Abstracts of the 2023 CHI Conference on Human Factors in Computing Systems}
+      \field{title}{Measuring the Impact of Explanation Bias}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1145/3584931.3588320
+      \endverb
+    \endentry
+    \entry{barr2013random}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=753f43903878bb8de4a1be793bf5be58}{%
+           family={Barr},
+           familyi={B\bibinitperiod},
+           given={Dale\bibnamedelima J},
+           giveni={D\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2e20881923b91d44e8f1ba7e0f38f42c}{%
+           family={Levy},
+           familyi={L\bibinitperiod},
+           given={Roger},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=630d5ab6be2422fc76366edb31934eed}{%
+           family={Scheepers},
+           familyi={S\bibinitperiod},
+           given={Christoph},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0f7f1b3552a961a694045bcc0786ca4c}{%
+           family={Tily},
+           familyi={T\bibinitperiod},
+           given={Harry\bibnamedelima J},
+           giveni={H\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Elsevier}%
+      }
+      \strng{namehash}{fbff7d6762c67d31ac00e78e1aafc3a5}
+      \strng{fullhash}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \strng{fullhashraw}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \strng{bibnamehash}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \strng{authorbibnamehash}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \strng{authornamehash}{fbff7d6762c67d31ac00e78e1aafc3a5}
+      \strng{authorfullhash}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \strng{authorfullhashraw}{3de80d9ace3368f3798a77fe6e20f4a4}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of Memory and Language}
+      \field{number}{3}
+      \field{title}{Random effects structure for confirmatory hypothesis testing: Keep it maximal}
+      \field{volume}{68}
+      \field{year}{2013}
+      \field{pages}{255\bibrangedash 278}
+      \range{pages}{24}
+      \verb{doi}
+      \verb 10.1016/j.jml.2012.11.001
+      \endverb
+    \endentry
+    \entry{bradley1952rank}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=a5f44e148696806fac3157838562a830}{%
+           family={Bradley},
+           familyi={B\bibinitperiod},
+           given={Ralph\bibnamedelima Allan},
+           giveni={R\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0a3591c5b9ed914ba95425df62b28c12}{%
+           family={Terry},
+           familyi={T\bibinitperiod},
+           given={Milton\bibnamedelima E},
+           giveni={M\bibinitperiod\bibinitdelim E\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{fullhash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{fullhashraw}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{bibnamehash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{authorbibnamehash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{authornamehash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{authorfullhash}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \strng{authorfullhashraw}{9de9bb18181586d76ddf0bbf0cbb6387}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Biometrika}
+      \field{number}{3/4}
+      \field{title}{Rank analysis of incomplete block designs: I. The method of paired comparisons}
+      \field{volume}{39}
+      \field{year}{1952}
+      \field{pages}{324\bibrangedash 345}
+      \range{pages}{22}
+      \verb{doi}
+      \verb 10.2307/2334029
+      \endverb
+    \endentry
+    \entry{brown2020language}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=7c16e8d36475e58d4f2d161e6ecb7704}{%
+           family={Brown},
+           familyi={B\bibinitperiod},
+           given={Tom\bibnamedelima B.},
+           giveni={T\bibinitperiod\bibinitdelim B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d4543c3bcd6aaf414da4296b349603e5}{%
+           family={Mann},
+           familyi={M\bibinitperiod},
+           given={Benjamin},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9ac58bd43db2434e8e1ffd6182c3fcda}{%
+           family={Ryder},
+           familyi={R\bibinitperiod},
+           given={Nick},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=9ed243177743da3e650f1cff6376bb3c}{%
+           family={Subbiah},
+           familyi={S\bibinitperiod},
+           given={Melanie},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1e2dad58400c2dd6405837788e785d19}{%
+           family={Kaplan},
+           familyi={K\bibinitperiod},
+           given={Jared\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0884233a667161739ddd01569813457f}
+      \strng{fullhash}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \strng{fullhashraw}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \strng{bibnamehash}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \strng{authorbibnamehash}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \strng{authornamehash}{0884233a667161739ddd01569813457f}
+      \strng{authorfullhash}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \strng{authorfullhashraw}{1ee9f4fded286da0dfc73ba0dff4d2ed}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Language Models are Few-Shot Learners}
+      \field{year}{2020}
+      \verb{eprint}
+      \verb 2005.14165
+      \endverb
+    \endentry
+    \entry{bussone2015role}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=6cc2beaa64305372037c3083d292571f}{%
+           family={Bussone},
+           familyi={B\bibinitperiod},
+           given={Andrea},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d62f339649de9ca3e32cb133cbb4b5a9}{%
+           family={Stumpf},
+           familyi={S\bibinitperiod},
+           given={Simone},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4ad76aec1cc8b5ec7f9a110076895952}{%
+           family={O’Sullivan},
+           familyi={O\bibinitperiod},
+           given={Dominic},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8d685e1694e119d38879de212da03b7f}
+      \strng{fullhash}{8d685e1694e119d38879de212da03b7f}
+      \strng{fullhashraw}{8d685e1694e119d38879de212da03b7f}
+      \strng{bibnamehash}{8d685e1694e119d38879de212da03b7f}
+      \strng{authorbibnamehash}{8d685e1694e119d38879de212da03b7f}
+      \strng{authornamehash}{8d685e1694e119d38879de212da03b7f}
+      \strng{authorfullhash}{8d685e1694e119d38879de212da03b7f}
+      \strng{authorfullhashraw}{8d685e1694e119d38879de212da03b7f}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the International Conference on Healthcare Informatics (ICHI)}
+      \field{title}{The Role of Explanations on Trust and Reliance in Clinical Decision Support Systems}
+      \field{year}{2015}
+      \field{pages}{160\bibrangedash 169}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/ICHI.2015.26
+      \endverb
+    \endentry
+    \entry{cappuccio2025}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=827aac990ef5bf6863eccdbb77361cb1}{%
+           family={Cappuccio},
+           familyi={C\bibinitperiod},
+           given={Maria},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4d1689ddf50e7700e7673109c2c0d398}{%
+           family={Bechtold},
+           familyi={B\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{fullhash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{fullhashraw}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{bibnamehash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{authorbibnamehash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{authornamehash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{authorfullhash}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \strng{authorfullhashraw}{9f5baa3ee694c25ac3bfdae392edf04e}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Frontiers in Artificial Intelligence}
+      \field{title}{Explanation User Interfaces: A Systematic Literature Review and the HERMES Framework}
+      \field{volume}{8}
+      \field{year}{2025}
+      \field{pages}{145\bibrangedash 162}
+      \range{pages}{18}
+    \endentry
+    \entry{chen2025reasoningmodels}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c69ee7339b53c7220a54cac68184110a}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Junjie},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5983477fe56daf54abcb67b5b9283142}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Tianle},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86c032bbc45c3b616f0a1170befc0e82}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Percy},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{fullhash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{fullhashraw}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{bibnamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorbibnamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authornamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorfullhash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorfullhashraw}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \field{extraname}{1}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{1}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint arXiv:2502.08554}
+      \field{title}{Reasoning Models Don’t Always Say What They Think: Measuring Faithfulness of Model Reasoning}
+      \field{year}{2025}
+    \endentry
+    \entry{chen2025revealingreasoning}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=c69ee7339b53c7220a54cac68184110a}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Junjie},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5983477fe56daf54abcb67b5b9283142}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Tianle},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86c032bbc45c3b616f0a1170befc0e82}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Percy},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{fullhash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{fullhashraw}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{bibnamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorbibnamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authornamehash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorfullhash}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \strng{authorfullhashraw}{8c0fed5fd07356f0cec3d40c26c577ad}
+      \field{extraname}{2}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradate}{2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint arXiv:2511.04050}
+      \field{title}{Revealing AI Reasoning Increases Trust but Crowds Out Unique Human Knowledge}
+      \field{year}{2025}
+    \endentry
+    \entry{cheung2025humanfactors}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=a32936b63291832eb405cee2add6a219}{%
+           family={Cheung},
+           familyi={C\bibinitperiod},
+           given={Tin\bibnamedelima Lok},
+           giveni={T\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f1ec7605b147bb15be14254bede40e3a}{%
+           family={Chao},
+           familyi={C\bibinitperiod},
+           given={Christopher},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{fullhash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{fullhashraw}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{bibnamehash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{authorbibnamehash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{authornamehash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{authorfullhash}{67734dcdc443098b5cdde7cd617a6e06}
+      \strng{authorfullhashraw}{67734dcdc443098b5cdde7cd617a6e06}
+      \field{sortinit}{C}
+      \field{sortinithash}{4d103a86280481745c9c897c925753c0}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Scientific Reports}
+      \field{title}{The Effectiveness of Explainable AI on Human Factors in Decision Making}
+      \field{volume}{15}
+      \field{year}{2025}
+      \field{pages}{4189}
+      \range{pages}{1}
+    \endentry
+    \entry{david1988statistical}{book}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=dc6a503d9fadb9cfba763a71d8072981}{%
+           family={David},
+           familyi={D\bibinitperiod},
+           given={Herbert\bibnamedelima A},
+           giveni={H\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{publisher}{1}{%
+        {Oxford University Press}%
+      }
+      \strng{namehash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{fullhash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{fullhashraw}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{bibnamehash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{authorbibnamehash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{authornamehash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{authorfullhash}{dc6a503d9fadb9cfba763a71d8072981}
+      \strng{authorfullhashraw}{dc6a503d9fadb9cfba763a71d8072981}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{edition}{2nd}
+      \field{isbn}{9780195037677}
+      \field{title}{The Method of Paired Comparisons}
+      \field{year}{1988}
+    \endentry
+    \entry{doshi2017towards}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=b01a5e92cd39a5551d74ab2393c7b9fd}{%
+           family={Doshi-Velez},
+           familyi={D\bibinithyphendelim V\bibinitperiod},
+           given={Finale},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=a11a6718c039f3e3f3f31167e5094c10}{%
+           family={Kim},
+           familyi={K\bibinitperiod},
+           given={Been},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{fullhash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{fullhashraw}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{bibnamehash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{authorbibnamehash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{authornamehash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{authorfullhash}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \strng{authorfullhashraw}{66c38242b4ecdd0e74f6a1fb48199a21}
+      \field{sortinit}{D}
+      \field{sortinithash}{6f385f66841fb5e82009dc833c761848}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint}
+      \field{title}{Towards a Rigorous Science of Interpretable Machine Learning}
+      \field{year}{2017}
+      \verb{eprint}
+      \verb 1702.08608
+      \endverb
+    \endentry
+    \entry{eiband2018transparency}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=4ff6bcdf555e6dccb59fcb38e4a10809}{%
+           family={Eiband},
+           familyi={E\bibinitperiod},
+           given={Malin},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3d1b0f56c50846aeb0b3d580b6f7690f}{%
+           family={Schneider},
+           familyi={S\bibinitperiod},
+           given={Hanna},
+           giveni={H\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{be10b24fb61d8393167a33862d898010}
+      \strng{fullhash}{be10b24fb61d8393167a33862d898010}
+      \strng{fullhashraw}{be10b24fb61d8393167a33862d898010}
+      \strng{bibnamehash}{be10b24fb61d8393167a33862d898010}
+      \strng{authorbibnamehash}{be10b24fb61d8393167a33862d898010}
+      \strng{authornamehash}{be10b24fb61d8393167a33862d898010}
+      \strng{authorfullhash}{be10b24fb61d8393167a33862d898010}
+      \strng{authorfullhashraw}{be10b24fb61d8393167a33862d898010}
+      \field{sortinit}{E}
+      \field{sortinithash}{8da8a182d344d5b9047633dfc0cc9131}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Proceedings of the CHI Conference on Human Factors in Computing Systems}
+      \field{title}{Bringing Transparency Design into HCI: Towards User-Centered Explainable AI}
+      \field{year}{2018}
+      \verb{doi}
+      \verb 10.1145/3173574.3173677
+      \endverb
+    \endentry
+    \entry{he2023analogies}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=3740b28bc141d03a0536bc59ce203ff9}{%
+           family={He},
+           familyi={H\bibinitperiod},
+           given={Jiawei},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=89e0b4868f09f056a121737c058b21aa}{%
+           family={Buijsman},
+           familyi={B\bibinitperiod},
+           given={Sil},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ea6b2df58b4d406148304d6a0ab5e2cf}{%
+           family={Gadiraju},
+           familyi={G\bibinitperiod},
+           given={Ujwal},
+           giveni={U\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{fullhash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{fullhashraw}{be2136f6ef109f7d2e967346187ef691}
+      \strng{bibnamehash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{authorbibnamehash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{authornamehash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{authorfullhash}{be2136f6ef109f7d2e967346187ef691}
+      \strng{authorfullhashraw}{be2136f6ef109f7d2e967346187ef691}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings of the ACM Conference on Human Factors in Computing Systems (CHI)}
+      \field{title}{How Stated Accuracy and Analogies Affect Human Reliance on AI Explanations}
+      \field{year}{2023}
+      \verb{doi}
+      \verb 10.1145/3610067
+      \endverb
+    \endentry
+    \entry{hoffman2018metrics}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=3b7e7f12b9e0fa0b4355de6e8c14ab7a}{%
+           family={Hoffman},
+           familyi={H\bibinitperiod},
+           given={Robert\bibnamedelima R.},
+           giveni={R\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=adc464553a8f672b9e5387592c7f8714}{%
+           family={Mueller},
+           familyi={M\bibinitperiod},
+           given={Shane\bibnamedelima T.},
+           giveni={S\bibinitperiod\bibinitdelim T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=ab4c12bf5d9bf9562265afd7c61cae00}{%
+           family={Klein},
+           familyi={K\bibinitperiod},
+           given={Gary},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=82a8b7f2f6adf72994ab6e1fae0e1b94}{%
+           family={Litman},
+           familyi={L\bibinitperiod},
+           given={Jordan},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{5e746653071df5b21186358e370aed32}
+      \strng{fullhash}{16b3544364c79f526cfd754f2ce53a95}
+      \strng{fullhashraw}{16b3544364c79f526cfd754f2ce53a95}
+      \strng{bibnamehash}{16b3544364c79f526cfd754f2ce53a95}
+      \strng{authorbibnamehash}{16b3544364c79f526cfd754f2ce53a95}
+      \strng{authornamehash}{5e746653071df5b21186358e370aed32}
+      \strng{authorfullhash}{16b3544364c79f526cfd754f2ce53a95}
+      \strng{authorfullhashraw}{16b3544364c79f526cfd754f2ce53a95}
+      \field{sortinit}{H}
+      \field{sortinithash}{23a3aa7c24e56cfa16945d55545109b5}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Frontiers in Artificial Intelligence}
+      \field{title}{Metrics for Explainable AI: Explanation Goodness, User Perceptions and Behaviors}
+      \field{volume}{1}
+      \field{year}{2018}
+      \field{pages}{19}
+      \range{pages}{1}
+    \endentry
+    \entry{joshi2015likert}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=b89883fe4b946d9f158640c7400c561f}{%
+           family={Joshi},
+           familyi={J\bibinitperiod},
+           given={Ankur},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=6350aad75358326867420f608e8dc6e5}{%
+           family={Kale},
+           familyi={K\bibinitperiod},
+           given={Sumeet},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c1aa6b3ce2c9ffbdd5e8c697aa4ac242}{%
+           family={Chandel},
+           familyi={C\bibinitperiod},
+           given={Satish},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=dcd1de4d6e85ee5d9aad6b5070c3dd0e}{%
+           family={Pal},
+           familyi={P\bibinitperiod},
+           given={Dinesh\bibnamedelima K},
+           giveni={D\bibinitperiod\bibinitdelim K\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{21e0056b361c2209912898c3a0fb2ed2}
+      \strng{fullhash}{474e66bf7b3055a53c4b40a70ca8582d}
+      \strng{fullhashraw}{474e66bf7b3055a53c4b40a70ca8582d}
+      \strng{bibnamehash}{474e66bf7b3055a53c4b40a70ca8582d}
+      \strng{authorbibnamehash}{474e66bf7b3055a53c4b40a70ca8582d}
+      \strng{authornamehash}{21e0056b361c2209912898c3a0fb2ed2}
+      \strng{authorfullhash}{474e66bf7b3055a53c4b40a70ca8582d}
+      \strng{authorfullhashraw}{474e66bf7b3055a53c4b40a70ca8582d}
+      \field{sortinit}{J}
+      \field{sortinithash}{b2f54a9081ace9966a7cb9413811edb4}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{British Journal of Applied Science \& Technology}
+      \field{number}{4}
+      \field{title}{Likert scale: Explored and explained}
+      \field{volume}{7}
+      \field{year}{2015}
+      \field{pages}{396\bibrangedash 403}
+      \range{pages}{8}
+    \endentry
+    \entry{lee2004trustautomation}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=5afd73a9b515b1bc5caa35a02400d62b}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={John\bibnamedelima D.},
+           giveni={J\bibinitperiod\bibinitdelim D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=cf5f142c957444489cc4e5a1db4be9e4}{%
+           family={See},
+           familyi={S\bibinitperiod},
+           given={Katrina\bibnamedelima A.},
+           giveni={K\bibinitperiod\bibinitdelim A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{fullhash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{fullhashraw}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{bibnamehash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{authorbibnamehash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{authornamehash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{authorfullhash}{0aa71a70f375e45213737b0ebd67bb59}
+      \strng{authorfullhashraw}{0aa71a70f375e45213737b0ebd67bb59}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Human Factors}
+      \field{number}{1}
+      \field{title}{Trust in Automation: Designing for Appropriate Reliance}
+      \field{volume}{46}
+      \field{year}{2004}
+      \field{pages}{50\bibrangedash 80}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1518/hfes.46.1.50.30392
+      \endverb
+    \endentry
+    \entry{leichtmann2023}{article}{}{}
+      \name{author}{5}{}{%
+        {{un=0,uniquepart=base,hash=6c1bb34e481040bb66ecd73335ae06c4}{%
+           family={Leichtmann},
+           familyi={L\bibinitperiod},
+           given={Bernhard},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=27938e79e55b1468d8b95b3c34dc2558}{%
+           family={Humer},
+           familyi={H\bibinitperiod},
+           given={Christoph},
+           giveni={C\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1d0dda061a3451da3094afa3a9846fcf}{%
+           family={Hinterreiter},
+           familyi={H\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=baace4a75d3625373a7e656e27a426a6}{%
+           family={Streit},
+           familyi={S\bibinitperiod},
+           given={Marc},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=7795ea13239134d509311551543b6386}{%
+           family={Mara},
+           familyi={M\bibinitperiod},
+           given={Michael},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{dbca8bc97911fbd227444abec2a93559}
+      \strng{fullhash}{bd8e859043b00c79b6c178911fde60b7}
+      \strng{fullhashraw}{bd8e859043b00c79b6c178911fde60b7}
+      \strng{bibnamehash}{bd8e859043b00c79b6c178911fde60b7}
+      \strng{authorbibnamehash}{bd8e859043b00c79b6c178911fde60b7}
+      \strng{authornamehash}{dbca8bc97911fbd227444abec2a93559}
+      \strng{authorfullhash}{bd8e859043b00c79b6c178911fde60b7}
+      \strng{authorfullhashraw}{bd8e859043b00c79b6c178911fde60b7}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Computers in Human Behavior}
+      \field{title}{Effects of Explainable Artificial Intelligence on Trust and Human Behavior in a High-Risk Decision Task}
+      \field{volume}{139}
+      \field{year}{2023}
+      \field{pages}{107539}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1016/j.chb.2022.107539
+      \endverb
+    \endentry
+    \entry{levesque2023likert}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=172280ad3aa5beff7ba6a92c6d1aedef}{%
+           family={Levesque},
+           familyi={L\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=84724d12ad289e421c957dde44a05b59}{%
+           family={Maydeu-Olivares},
+           familyi={M\bibinithyphendelim O\bibinitperiod},
+           given={Albert},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{fullhash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{fullhashraw}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{bibnamehash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{authorbibnamehash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{authornamehash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{authorfullhash}{9e292896d1951fb3818ba07ff37d5689}
+      \strng{authorfullhashraw}{9e292896d1951fb3818ba07ff37d5689}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Psychological Methods}
+      \field{title}{How Many Response Options is Optimal?}
+      \field{year}{2023}
+    \endentry
+    \entry{liao2022responsibletrust}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=49328c4b01cc4fc9689f408d98659792}{%
+           family={Liao},
+           familyi={L\bibinitperiod},
+           given={Q.\bibnamedelimi Vera},
+           giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=80433759b5bf38db7824cbd9282be75c}{%
+           family={Sundar},
+           familyi={S\bibinitperiod},
+           given={S.\bibnamedelimi Shyam},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{fullhash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{fullhashraw}{ffca5078a453fa199266b23153bd4c80}
+      \strng{bibnamehash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{authorbibnamehash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{authornamehash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{authorfullhash}{ffca5078a453fa199266b23153bd4c80}
+      \strng{authorfullhashraw}{ffca5078a453fa199266b23153bd4c80}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Journal of the Association for Information Science and Technology}
+      \field{number}{10}
+      \field{title}{Designing for Responsible Trust in AI Systems: A Communication Perspective}
+      \field{volume}{73}
+      \field{year}{2022}
+      \field{pages}{1443\bibrangedash 1457}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1002/asi.24628
+      \endverb
+    \endentry
+    \entry{liao2023roadmap}{article}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=49328c4b01cc4fc9689f408d98659792}{%
+           family={Liao},
+           familyi={L\bibinitperiod},
+           given={Q.\bibnamedelimi Vera},
+           giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bbf18ba84dac890ff76b935f2de7a6a1}{%
+           family={Vaughan},
+           familyi={V\bibinitperiod},
+           given={Jennifer\bibnamedelima Wortman},
+           giveni={J\bibinitperiod\bibinitdelim W\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{fullhash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{fullhashraw}{4a7601300cb47de693ed0501b91f4852}
+      \strng{bibnamehash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{authorbibnamehash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{authornamehash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{authorfullhash}{4a7601300cb47de693ed0501b91f4852}
+      \strng{authorfullhashraw}{4a7601300cb47de693ed0501b91f4852}
+      \field{sortinit}{L}
+      \field{sortinithash}{7c47d417cecb1f4bd38d1825c427a61a}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint arXiv:2303.09498}
+      \field{title}{AI Transparency in the Age of LLMs: A Human-Centered Research Roadmap}
+      \field{year}{2023}
+    \endentry
+    \entry{mcgrath2025trust}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=0b8b90b8a5c07cd583783193af1284bb}{%
+           family={McGrath},
+           familyi={M\bibinitperiod},
+           given={Sophie},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3561e67b6da1650c9c5a5655d33f70bd}{%
+           family={Ferguson},
+           familyi={F\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{fullhash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{fullhashraw}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{bibnamehash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{authorbibnamehash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{authornamehash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{authorfullhash}{ab96f904b219d88d62cfbe7614da873d}
+      \strng{authorfullhashraw}{ab96f904b219d88d62cfbe7614da873d}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Frontiers in Artificial Intelligence}
+      \field{title}{Measuring Trust in Artificial Intelligence: Developing Reliable Human–AI Trust Scales}
+      \field{volume}{8}
+      \field{year}{2025}
+      \field{pages}{1582880}
+      \range{pages}{1}
+    \endentry
+    \entry{morandini2023trust}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=fba15e6f31622ce89329e14d41bc28a7}{%
+           family={Morandini},
+           familyi={M\bibinitperiod},
+           given={Marta},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f66756f0d99dd617f74a1a0a05249229}{%
+           family={Corsi},
+           familyi={C\bibinitperiod},
+           given={Alberto},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{fullhash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{fullhashraw}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{bibnamehash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{authorbibnamehash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{authornamehash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{authorfullhash}{a86a9469876c9c81d9efaaa3e105928b}
+      \strng{authorfullhashraw}{a86a9469876c9c81d9efaaa3e105928b}
+      \field{sortinit}{M}
+      \field{sortinithash}{4625c616857f13d17ce56f7d4f97d451}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{CEUR Workshop Proceedings}
+      \field{title}{Examining the Nexus between Explainability of AI Systems and User Trust}
+      \field{volume}{3554}
+      \field{year}{2023}
+      \field{pages}{61\bibrangedash 73}
+      \range{pages}{13}
+    \endentry
+    \entry{radford2018improving}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=a812c46caad94fc8701be37871f303ba}{%
+           family={Radford},
+           familyi={R\bibinitperiod},
+           given={Alec},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=997c3143c2e5d593e816d2ff704fbf98}{%
+           family={Narasimhan},
+           familyi={N\bibinitperiod},
+           given={Karthik},
+           giveni={K\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=e6f76e1a4d058df028530916774ad3a7}{%
+           family={Salimans},
+           familyi={S\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=8d569d1d5b8b5a7836017a98b430f959}{%
+           family={Sutskever},
+           familyi={S\bibinitperiod},
+           given={Ilya},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ca3baa5a22057195db1c71be39b4c922}
+      \strng{fullhash}{80abb5b04bab16304c71c53141df5a5c}
+      \strng{fullhashraw}{80abb5b04bab16304c71c53141df5a5c}
+      \strng{bibnamehash}{80abb5b04bab16304c71c53141df5a5c}
+      \strng{authorbibnamehash}{80abb5b04bab16304c71c53141df5a5c}
+      \strng{authornamehash}{ca3baa5a22057195db1c71be39b4c922}
+      \strng{authorfullhash}{80abb5b04bab16304c71c53141df5a5c}
+      \strng{authorfullhashraw}{80abb5b04bab16304c71c53141df5a5c}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{OpenAI blog}
+      \field{title}{Improving language understanding by generative pre-training}
+      \field{year}{2018}
+      \verb{urlraw}
+      \verb https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+      \endverb
+      \verb{url}
+      \verb https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
+      \endverb
+    \endentry
+    \entry{rong2022human}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=2f38c6065903fecc9c89e82746288912}{%
+           family={Rong},
+           familyi={R\bibinitperiod},
+           given={Guanchun},
+           giveni={G\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=86c032bbc45c3b616f0a1170befc0e82}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Percy},
+           giveni={P\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{fullhash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{fullhashraw}{0ba50fa96bcc3130326df477724856a4}
+      \strng{bibnamehash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{authorbibnamehash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{authornamehash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{authorfullhash}{0ba50fa96bcc3130326df477724856a4}
+      \strng{authorfullhashraw}{0ba50fa96bcc3130326df477724856a4}
+      \field{sortinit}{R}
+      \field{sortinithash}{5e1c39a9d46ffb6bebd8f801023a9486}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Communications of the ACM}
+      \field{number}{12}
+      \field{title}{Human-Centered Artificial Intelligence: Principles and Framework}
+      \field{volume}{65}
+      \field{year}{2022}
+      \field{pages}{54\bibrangedash 63}
+      \range{pages}{10}
+    \endentry
+    \entry{scharowski2023}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=03377baf425dbe6f89898708fbf29262}{%
+           family={Scharowski},
+           familyi={S\bibinitperiod},
+           given={Nadine},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=da331eff9b7bf5de15041651a95220b9}{%
+           family={König},
+           familyi={K\bibinitperiod},
+           given={Lukas},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{fullhash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{fullhashraw}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{bibnamehash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{authorbibnamehash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{authornamehash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{authorfullhash}{0ed97030b48334716b9a903e6f9412bc}
+      \strng{authorfullhashraw}{0ed97030b48334716b9a903e6f9412bc}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Frontiers in Computer Science}
+      \field{title}{Exploring the Effects of Human-Centered AI Explanations on Trust and Reliance}
+      \field{volume}{5}
+      \field{year}{2023}
+      \field{pages}{1151150}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3389/fcomp.2023.1151150
+      \endverb
+    \endentry
+    \entry{sharma2024whywouldyousuggest}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=9c81849169c114f950465f54d4e7f3be}{%
+           family={Sharma},
+           familyi={S\bibinitperiod},
+           given={Rishabh},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=94849551bb7c63feb7ef2d4c04124c43}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Xinyu},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{fullhash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{fullhashraw}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{bibnamehash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{authorbibnamehash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{authornamehash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{authorfullhash}{64e64e94a25d76c4c892ebed2af72c16}
+      \strng{authorfullhashraw}{64e64e94a25d76c4c892ebed2af72c16}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint arXiv:2406.02018}
+      \field{title}{Why Would You Suggest That? Human Trust in Language Model Responses}
+      \field{year}{2024}
+    \endentry
+    \entry{simplesat2024}{misc}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6059713d46e4bd86a2452f77b1393c82}{%
+           family={{Simplesat}},
+           familyi={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{fullhash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{fullhashraw}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{bibnamehash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{authorbibnamehash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{authornamehash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{authorfullhash}{6059713d46e4bd86a2452f77b1393c82}
+      \strng{authorfullhashraw}{6059713d46e4bd86a2452f77b1393c82}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.simplesat.io/understanding-feedback/all-you-need-to-know-about-the-likert-scale}}
+      \field{note}{Accessed 2024}
+      \field{title}{All You Need to Know About the Likert Scale}
+      \field{year}{2024}
+    \endentry
+    \entry{spillner2025}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=c7017d5d0ef1ee12d5751a94cfcd8dc0}{%
+           family={Spillner},
+           familyi={S\bibinitperiod},
+           given={Lukas},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=59a71e20f7f1e9ccbfcc408fb8c8d507}{%
+           family={Ringe},
+           familyi={R\bibinitperiod},
+           given={Rainer},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=bd7883b9886baae191d3ad0dc92706c8}{%
+           family={Porzel},
+           familyi={P\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=923a446bc492f3038059dbf334469aa9}{%
+           family={Malaka},
+           familyi={M\bibinitperiod},
+           given={Rainer},
+           giveni={R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{f2c0b62d42c6014e76e9077aae69e344}
+      \strng{fullhash}{a55e4793c16c25227544ca029e9e0e75}
+      \strng{fullhashraw}{a55e4793c16c25227544ca029e9e0e75}
+      \strng{bibnamehash}{a55e4793c16c25227544ca029e9e0e75}
+      \strng{authorbibnamehash}{a55e4793c16c25227544ca029e9e0e75}
+      \strng{authornamehash}{f2c0b62d42c6014e76e9077aae69e344}
+      \strng{authorfullhash}{a55e4793c16c25227544ca029e9e0e75}
+      \strng{authorfullhashraw}{a55e4793c16c25227544ca029e9e0e75}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{eprintclass}{cs.HC}
+      \field{eprinttype}{arXiv}
+      \field{journaltitle}{arXiv preprint}
+      \field{title}{Can AI Explanations Make You Change Your Mind?}
+      \field{year}{2025}
+      \verb{eprint}
+      \verb 2508.08158
+      \endverb
+    \endentry
+    \entry{thurstone1927law}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b8dcc68e31c2419d785890fb67be433b}{%
+           family={Thurstone},
+           familyi={T\bibinitperiod},
+           given={Louis\bibnamedelima Leon},
+           giveni={L\bibinitperiod\bibinitdelim L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{fullhash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{fullhashraw}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{bibnamehash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{authorbibnamehash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{authornamehash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{authorfullhash}{b8dcc68e31c2419d785890fb67be433b}
+      \strng{authorfullhashraw}{b8dcc68e31c2419d785890fb67be433b}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Psychological Review}
+      \field{number}{4}
+      \field{title}{A Law of Comparative Judgment}
+      \field{volume}{34}
+      \field{year}{1927}
+      \field{pages}{273\bibrangedash 286}
+      \range{pages}{14}
+    \endentry
+    \entry{turpin2023lmdonotthink}{article}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=86cb7cbe6c0aca637edc21154b7a8cf9}{%
+           family={Turpin},
+           familyi={T\bibinitperiod},
+           given={Miles},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=d6a1d7e832757ae4df71e8a583f72623}{%
+           family={Wu},
+           familyi={W\bibinitperiod},
+           given={Tianyu},
+           giveni={T\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{fullhash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{fullhashraw}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{bibnamehash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{authorbibnamehash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{authornamehash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{authorfullhash}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \strng{authorfullhashraw}{30cc83cfc1335b5ddd74c4c519ed8742}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{arXiv preprint arXiv:2310.12558}
+      \field{title}{Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Reasoning}
+      \field{year}{2023}
+    \endentry
+    \entry{vaswani2017attention}{article}{}{}
+      \name{author}{8}{}{%
+        {{un=0,uniquepart=base,hash=7f28e84700536646dd6620a0db07ad09}{%
+           family={Vaswani},
+           familyi={V\bibinitperiod},
+           given={Ashish},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=62efade83d70f0323fe248755e6c90c5}{%
+           family={Shazeer},
+           familyi={S\bibinitperiod},
+           given={Noam},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=06649ebab1ea5cac0250746a19764975}{%
+           family={Parmar},
+           familyi={P\bibinitperiod},
+           given={Niki},
+           giveni={N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=831027ee0ebf22375e2a86afc1881909}{%
+           family={Uszkoreit},
+           familyi={U\bibinitperiod},
+           given={Jakob},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2fd2982e30ebcec93ec1cf76e0d797fd}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={Llion},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=27b07e4eacbf4ef7a1438e3badb7dd8d}{%
+           family={Gomez},
+           familyi={G\bibinitperiod},
+           given={Aidan\bibnamedelima N.},
+           giveni={A\bibinitperiod\bibinitdelim N\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f2bc899b1160163417da7bf510f15d33}{%
+           family={Kaiser},
+           familyi={K\bibinitperiod},
+           given={Lukasz},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=95595a0fefb86187cbc36e551017d332}{%
+           family={Polosukhin},
+           familyi={P\bibinitperiod},
+           given={Illia},
+           giveni={I\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{ee273ab30cfb889666f8c4d806eb9ce7}
+      \strng{fullhash}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \strng{fullhashraw}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \strng{bibnamehash}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \strng{authorbibnamehash}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \strng{authornamehash}{ee273ab30cfb889666f8c4d806eb9ce7}
+      \strng{authorfullhash}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \strng{authorfullhashraw}{f82970bbd2bdd7a002d2af62b743d5cc}
+      \field{sortinit}{V}
+      \field{sortinithash}{afb52128e5b4dc4b843768c0113d673b}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{journaltitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Attention Is All You Need}
+      \field{year}{2017}
+    \endentry
+    \entry{wei2022chain}{inproceedings}{}{}
+      \name{author}{8}{}{%
+        {{un=0,uniquepart=base,hash=61331a11b490f3d927555985facd25b3}{%
+           family={Wei},
+           familyi={W\bibinitperiod},
+           given={Jason},
+           giveni={J\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=27d22d8f05f44b47f7dcfe9b7fb85584}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xuezhi},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=fc76f5fb256da4d423554f8e629b4321}{%
+           family={Schuurmans},
+           familyi={S\bibinitperiod},
+           given={Dale},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3fd5b56bfa48546f2caae7b4aa56a29f}{%
+           family={Bosma},
+           familyi={B\bibinitperiod},
+           given={Maarten},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=61e00ed0c44b8bddb9077a74a4ac1167}{%
+           family={Xia},
+           familyi={X\bibinitperiod},
+           given={Fei},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=4c62c73d10bbf27f93c07774d30f647c}{%
+           family={Chi},
+           familyi={C\bibinitperiod},
+           given={Ed},
+           giveni={E\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=c636f146591d51579a8119b777394878}{%
+           family={Le},
+           familyi={L\bibinitperiod},
+           given={Quoc\bibnamedelima V},
+           giveni={Q\bibinitperiod\bibinitdelim V\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=797f9a226fd7356db5edc6feba1a0e87}{%
+           family={Zhou},
+           familyi={Z\bibinitperiod},
+           given={Denny},
+           giveni={D\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{7e5e566ee8f47df717196e96221e7705}
+      \strng{fullhash}{f3025de3a15487d3233de3feea09ac5e}
+      \strng{fullhashraw}{f3025de3a15487d3233de3feea09ac5e}
+      \strng{bibnamehash}{f3025de3a15487d3233de3feea09ac5e}
+      \strng{authorbibnamehash}{f3025de3a15487d3233de3feea09ac5e}
+      \strng{authornamehash}{7e5e566ee8f47df717196e96221e7705}
+      \strng{authorfullhash}{f3025de3a15487d3233de3feea09ac5e}
+      \strng{authorfullhashraw}{f3025de3a15487d3233de3feea09ac5e}
+      \field{sortinit}{W}
+      \field{sortinithash}{4315d78024d0cea9b57a0c6f0e35ed0d}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Advances in Neural Information Processing Systems}
+      \field{title}{Chain-of-thought prompting elicits reasoning in large language models}
+      \field{volume}{35}
+      \field{year}{2022}
+      \field{pages}{24824\bibrangedash 24837}
+      \range{pages}{14}
+    \endentry
+    \entry{zhu2023judgelm}{article}{}{}
+      \name{author}{3}{}{%
+        {{un=0,uniquepart=base,hash=cbe3a81bb5c03230899c81dec68645c5}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Lianghui},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=1bd616b774bd66d7d77e025ac08c962d}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xinggang},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=f0b30f46a1651ff938af38e8ee0ea476}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xinlong},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{fullhash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{fullhashraw}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{bibnamehash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{authorbibnamehash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{authornamehash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{authorfullhash}{c5d97c9293a28ef01371e6eab9f0af27}
+      \strng{authorfullhashraw}{c5d97c9293a28ef01371e6eab9f0af27}
+      \field{sortinit}{Z}
+      \field{sortinithash}{96892c0b0a36bb8557c40c49813d48b3}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{author}
+      \field{eprintclass}{cs.CL}
+      \field{eprinttype}{arXiv}
+      \field{title}{JudgeLM: Fine-tuned Large Language Models are Scalable Judges}
+      \field{year}{2023}
+      \verb{eprint}
+      \verb 2310.17631
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

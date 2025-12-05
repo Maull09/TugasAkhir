@@ -1,0 +1,215 @@
+% ============================================================================================
+% BAB II STUDI LITERATUR
+% ============================================================================================
+\chapter{STUDI LITERATUR}
+\label{chap:studi-literatur}
+
+Bab ini menguraikan landasan teoretis dan tinjauan pustaka yang relevan dengan fokus penelitian. Pembahasan diawali dengan tinjauan mengenai teknologi \textit{Large Language Models} (LLM) dan mekanisme penalaran eksplisit sebagai elemen transparansi. Selanjutnya, kerangka kerja interaksi manusia dan AI dibahas melalui lensa \textit{Explainable AI} (XAI) dan dinamika kepercayaan pengguna. Bagian akhir bab ini menyajikan tinjauan metodologis terkait pendekatan evaluasi, metrik pengukuran, serta model statistik yang digunakan untuk menganalisis dampak variasi penalaran terhadap persepsi dan perilaku pengguna.
+
+% KELOMPOK 1: TEKNOLOGI & VARIABEL
+\section{Landasan Teknologi dan Variabel Penalaran}
+
+\subsection{Large Language Model dan Reasoning}
+
+Secara definisi, \textit{Language Model} (LM) adalah model probabilistik yang menugaskan probabilitas $P(w_1, \dots, w_n)$ untuk setiap urutan kata atau token dalam suatu bahasa. Tujuan utamanya adalah menangkap distribusi statistik bahasa sehingga sistem dapat memprediksi kata yang paling mungkin muncul berikutnya atau menilai seberapa alami sebuah kalimat.
+
+Istilah \textit{Large Language Model} (LLM) merujuk pada evolusi LM yang menggunakan jaringan saraf tiruan (\textit{neural networks}) dengan jumlah parameter yang sangat masif (mencapai miliaran hingga triliunan). Berbeda dengan sistem berbasis aturan (\textit{rule-based}) yang memprogram logika secara eksplisit, LLM mempelajari struktur bahasa, fakta dunia, dan pola logika secara implisit melalui pelatihan pada korpus data teks berskala raksasa.
+
+Pondasi arsitektur yang memungkinkan terciptanya LLM adalah \textit{Transformer}, yang diperkenalkan oleh \textcite{vaswani2017attention}. Inovasi utama dari arsitektur ini adalah mekanisme \textit{self-attention}. Mekanisme ini memungkinkan model untuk menghitung bobot relevansi antara satu token dengan seluruh token lainnya dalam sebuah kalimat secara paralel, terlepas dari jarak posisinya.  Hal ini mengatasi keterbatasan arsitektur sekuensial sebelumnya, seperti \textit{Recurrent Neural Networks} (RNN), yang sering mengalami kesulitan dalam menangkap dependensi jangka panjang (\textit{long-term dependencies}) dan konteks semantik yang kompleks.
+
+Secara struktural, arsitektur \textit{Transformer} orisinal terdiri atas dua komponen utama yang bekerja beriringan, yaitu \textit{Encoder} dan \textit{Decoder}. Meskipun banyak LLM generatif modern telah memodifikasi struktur ini, pemahaman terhadap arsitektur dasar ini penting untuk memahami bagaimana model memproses dan menghasilkan bahasa.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{image/Transformers-Architecture.png}
+    \caption{Arsitektur \textit{Transformer} yang terdiri dari blok \textit{Encoder} (kiri) dan \textit{Decoder} (kanan) \parencite{vaswani2017attention}.}
+    \label{fig:transformer-arch}
+\end{figure}
+
+Komponen \textit{Encoder} (sisi kiri pada Gambar \ref{fig:transformer-arch}) bertugas untuk memproses masukan teks mentah dan mengubahnya menjadi representasi vektor yang kaya akan konteks (\textit{continuous representations}). Lapisan ini menggunakan mekanisme \textit{self-attention} yang bersifat dua arah (\textit{bidirectional}), artinya setiap token dapat ``melihat'' dan memperhatikan token lain baik yang berada di posisi sebelumnya maupun sesudahnya dalam satu kalimat. Hal ini memungkinkan \textit{Encoder} untuk membangun pemahaman semantik yang mendalam terhadap seluruh struktur kalimat input.
+
+Komponen \textit{Decoder} (sisi kanan pada Gambar \ref{fig:transformer-arch}) dirancang untuk menghasilkan keluaran (respons) secara sekuensial atau autoregresif. Berbeda dengan \textit{Encoder}, lapisan \textit{attention} pada \textit{Decoder} menggunakan teknik \textit{Masked Self-Attention}. Mekanisme \textit{masking} ini berfungsi untuk menutupi token-token di masa depan sehingga saat memprediksi kata ke-$t$, model hanya dapat melihat token dari posisi $1$ hingga $t-1$. Pembatasan ini krusial untuk memastikan bahwa model belajar menghasilkan teks berdasarkan konteks sebelumnya, bukan dengan ``mengintip'' jawaban masa depan.
+
+Dalam evolusi LLM generatif terkini seperti seri \textit{GPT} (\textit{Generative Pre-trained Transformer}), \textit{Claude}, dan \textit{Llama}, arsitektur yang dominan digunakan adalah varian \textit{Decoder-only}. Model jenis ini menyederhanakan arsitektur dengan menghilangkan tumpukan \textit{Encoder} terpisah dan memfokuskan seluruh kapasitas komputasi pada tumpukan \textit{Decoder}. Konfigurasi ini menjadikan model sangat efisien dalam tugas \textit{text generation} yang beroperasi melalui mekanisme prediksi token berikutnya (\textit{next-token prediction}).
+
+Mekanisme \textit{next-token prediction} (NTP) tersebut melatih model secara mandiri (\textit{self-supervised}) untuk memprediksi probabilitas distribusi token $w_t$ dengan memaksimalkan kecocokan berdasarkan konteks urutan token sebelumnya $w_{1}, w_{2}, ..., w_{t-1}$ \parencite{radford2018improving, brown2020language}. Meskipun mekanisme dasarnya tampak sederhana secara statistik, yaitu hanya menebak kata selanjutnya, ketika model diskalakan mengikuti hukum penyekalaan (\textit{scaling laws}) dengan parameter dan volume data yang masif, muncul kemampuan kognitif baru yang tidak terduga (\textit{emergent abilities}), salah satunya adalah kemampuan untuk melakukan inferensi yang menyerupai penalaran logis.
+
+Dalam konteks interaksi terkini, kemampuan logika tersebut sering kali diwujudkan secara eksplisit melalui teknik \textit{Chain-of-Thought} (CoT).  \textcite{wei2022chain} mendefinisikan CoT sebagai serangkaian langkah penalaran perantara (\textit{intermediate reasoning steps}) yang dihasilkan model sebelum sampai pada jawaban akhir. Proses ini memecah masalah multi-langkah yang kompleks menjadi sub-masalah yang lebih kecil, yang secara empiris terbukti meningkatkan akurasi model pada tugas-tugas yang membutuhkan penalaran aritmatika, simbolis, dan logis.
+
+Namun, literatur terbaru menyoroti bahwa transparansi yang ditawarkan CoT memiliki batasan validitas. \textcite{turpin2023lmdonotthink} dan \textcite{chen2025reasoningmodels} menunjukkan bahwa CoT yang dihasilkan model tidak selalu \textit{faithful} (setia) terhadap proses komputasi internalnya. CoT sering kali bersifat \textit{post hoc rationalization}, yaitu narasi yang disusun model untuk membenarkan jawaban yang sudah diprediksi, alih-alih mencerminkan jalur kausalitas yang sebenarnya. Temuan ini memicu pertanyaan mendasar dalam penelitian ini: apakah penalaran yang ditampilkan berfungsi sebagai mekanisme transparansi yang jujur, atau sekadar alat persuasi yang meyakinkan?
+\subsection{Konten Reasoning: Faithful dan Persuasive}
+
+Dalam mengevaluasi kualitas penalaran LLM, literatur membedakan dua dimensi utama: \textit{faithfulness} dan \textit{persuasiveness}.
+
+\begin{enumerate}
+    \item \textit{Faithful Reasoning}: Merujuk pada penjelasan yang secara akurat mencerminkan proses pengambilan keputusan model, di mana perubahan pada alur penalaran akan berdampak langsung pada perubahan hasil akhir \parencite{jacovi2020towards, lyu2023faithful}.
+    \item \textit{Persuasive Reasoning}: Merujuk pada penjelasan yang disusun untuk terdengar meyakinkan, logis, dan koheren bagi pembaca manusia (\textit{plausible}), terlepas dari apakah penjelasan tersebut benar atau sesuai dengan mekanisme internal model \parencite{jacovi2020towards, turpin2023lmdonotthink}.
+\end{enumerate}
+
+Masalah timbul ketika model dioptimalkan menggunakan umpan balik manusia (\textit{Reinforcement Learning from Human Feedback} atau RLHF). Manusia cenderung lebih menyukai jawaban yang terdengar percaya diri dan meyakinkan. Akibatnya, model dapat belajar untuk mengutamakan gaya persuasi dibandingkan kebenaran fakta, sebuah fenomena yang dikenal sebagai \textit{sycophancy}.
+
+\textcite{turpin2023lmdonotthink} menunjukkan bahwa model dapat menghasilkan penalaran yang bias jika pengguna memberikan indikasi preferensi tertentu, membuktikan \textit{unfaithfulness} proses tersebut. Sementara itu, \textcite{chen2025reasoningmodels} mengembangkan metrik untuk mengukur kesenjangan antara apa yang dikatakan model dan apa yang sebenarnya memengaruhi keputusannya.
+
+Dari perspektif pengguna, \textcite{balog2023explanationbias} menemukan bahwa bias dalam konten penjelasan dapat memengaruhi keputusan pengguna secara signifikan. Bahkan ketika model memberikan jawaban yang salah, penjelasan yang persuasif dapat membuat pengguna gagal mendeteksi kesalahan tersebut. \textcite{he2023analogies} juga menemukan bahwa penggunaan elemen retoris seperti analogi dapat meningkatkan kepercayaan subjektif (\textit{attitudinal trust}) tanpa meningkatkan kinerja objektif pengguna (\textit{behavioral reliance}). Hal ini menegaskan bahwa konten penalaran adalah variabel kritis yang dapat memanipulasi persepsi kepercayaan.
+
+\subsection{Tampilan Reasoning pada Sistem LLM}
+
+Selain substansi konten, cara sistem mempresentasikan penalaran (\textit{User Interface/UI}) juga menjadi variabel desain yang krusial. \textcite{liao2022responsibletrust} dalam model MATCH menjelaskan bahwa elemen antarmuka berfungsi sebagai \textit{trustworthiness cues} (sinyal kepercayaan) yang membantu pengguna menaksir kemampuan sistem.
+
+Berbagai sistem LLM komersial saat ini mengadopsi strategi tampilan yang berbeda, yang dapat dikategorikan sebagai berikut:
+\begin{enumerate}
+    \item \textit{Visible/Streaming}: Model seperti \textit{DeepSeek} menampilkan proses penalaran secara terbuka dan bertahap (\textit{streaming}). Pendekatan ini memaksimalkan transparansi tetapi dapat meningkatkan beban kognitif pengguna.
+    \item \textit{Reveal/On-Demand}: Model seperti \textit{Gemini}, \textit{ChatGPT}, dan \textit{Grok} cenderung menyembunyikan penalaran di balik interaksi tambahan (misalnya tombol \textit{Show reasoning} atau \textit{dropdown}). Pendekatan ini mengurangi \textit{clutter} visual namun membutuhkan inisiatif aktif pengguna untuk memeriksa logika sistem.
+    \item \textit{Abstract/Placeholder}: Beberapa sistem, seperti \textit{Qwen} atau \textit{Gemini} pada mode respons cepat, hanya menampilkan indikator status seperti ``\textit{Thinking...}'' atau ``\textit{Analyzing...}'' tanpa menampilkan teks penalaran secara rinci.
+\end{enumerate}
+
+Studi dari \textcite{spillner2025} menunjukkan bahwa banyak pengguna sebenarnya tidak membaca penjelasan secara rinci, namun tetap merasa lebih percaya hanya karena keberadaan penjelasan tersebut (efek plasebo transparansi). Lebih lanjut, \textcite{sharma2024whywouldyousuggest} menunjukkan bahwa dampak penalaran menjadi lebih signifikan ketika pengguna melakukan perbandingan langsung (\textit{pairwise comparison}) antar model.
+
+% KELOMPOK 2: TEORI INTERAKSI
+\section{Kerangka Teoretis Interaksi Manusia--AI}
+
+\subsection{Explainable AI, Human-Centered AI, dan HCXAI}
+
+\textit{Explainable Artificial Intelligence} (XAI) muncul sebagai respons terhadap kebutuhan untuk memahami dan memeriksa sistem AI yang kompleks. \textcite{doshi2017towards} menekankan pentingnya pendekatan ilmiah yang jelas dalam merancang model yang dapat dijelaskan, termasuk definisi formal mengenai interpretabilitas dan metrik untuk mengukurnya. Banyak pendekatan XAI awal berfokus pada sisi model, seperti penjelasan berbasis fitur, saliens, atau \textit{surrogate models}, tanpa selalu mempertimbangkan bagaimana penjelasan tersebut dipersepsi dan digunakan oleh manusia.
+
+Dalam beberapa tahun terakhir, fokus XAI bergeser ke pendekatan yang berpusat pada manusia. \textit{Human-Centered Artificial Intelligence} (HCAI) memandang manusia sebagai aktor utama yang perlu didukung. \textcite{rong2022human} mengusulkan kerangka kerja yang menempatkan nilai-nilai manusia seperti otonomi, tanggung jawab, dan keterpahaman sebagai prinsip desain. \textcite{liao2023roadmap} mengusulkan agenda riset \textit{human-centered transparency} untuk LLM, yang menyoroti pertanyaan mengenai bentuk transparansi yang benar-benar dibutuhkan dan bermanfaat bagi pengguna.
+
+Perkembangan tersebut dirangkum dalam paradigma \textit{Human-Centered eXplainable AI} (HCXAI) yang menggabungkan prinsip desain HCI dengan tujuan XAI. HCXAI menekankan bahwa penjelasan AI sebaiknya:
+\begin{enumerate}
+    \item Relevan dengan tujuan dan konteks tugas pengguna;
+    \item Dapat dipahami oleh kelompok pengguna yang dituju;
+    \item Mendukung pengambilan keputusan yang lebih baik; dan
+    \item Tidak menimbulkan \textit{overtrust} atau kesan keliru mengenai kemampuan sistem \parencite{liao2023roadmap, alansari2024usercentered}.
+\end{enumerate}
+
+Dalam konteks ini, penalaran LLM dapat dipandang sebagai salah satu bentuk penjelasan yang perlu dinilai dari sisi kesesuaian terhadap model dan dampaknya terhadap pengguna.
+
+\subsection{Explanation User Interfaces dan Desain Transparansi}
+
+\textit{Explanation User Interfaces} (XUI) memfokuskan kajian pada bagaimana penjelasan AI diintegrasikan ke dalam antarmuka dan alur interaksi. \textcite{eiband2018transparency} mendorong agar prinsip transparansi dihadirkan secara eksplisit dalam desain HCI, termasuk pemilihan format penjelasan, lokasi penempatan, serta tingkat detail yang ditampilkan.
+
+Melalui kajian sistematik XUI, \textcite{cappuccio2025} memperkenalkan kerangka kerja HERMES untuk pengembangan antarmuka penjelas yang berpusat pada pengguna. Kerangka ini menyoroti pentingnya:
+\begin{enumerate}
+    \item \textit{Interactivity}, yaitu kemampuan pengguna untuk mengeksplorasi penjelasan secara bertahap;
+    \item \textit{Adaptivity}, yaitu penyesuaian kedalaman dan bentuk penjelasan dengan kebutuhan pengguna; dan
+    \item \textit{Comprehensibility}, yaitu penyajian penjelasan dalam bentuk yang mudah dipahami.
+\end{enumerate}
+
+Studi lain seperti \textcite{alansari2024usercentered} meninjau berbagai metode evaluasi XAI yang berorientasi pengguna dan menemukan bahwa banyak antarmuka penjelas dirancang tanpa pengujian empiris yang memadai terhadap pemahaman dan perilaku pengguna. Hal ini menunjukkan perlunya penelitian yang secara eksplisit mengevaluasi bagaimana variasi tampilan penjelasan, termasuk penalaran, memengaruhi kepercayaan dan interaksi pengguna.
+
+Dalam konteks LLM, tampilan penalaran dapat dipandang sebagai elemen XUI yang mengatur kapan, bagaimana, dan sejauh mana pengguna terekspos pada proses penalaran sistem. Contohnya, \textit{visible reasoning} menyajikan penjelasan secara langsung, \textit{reveal reasoning} mengharuskan pengguna melakukan klik atau tindakan eksplisit untuk membuka penjelasan, dan \textit{placeholder} hanya menampilkan indikator berpikir tanpa penjelasan aktual. Variasi tampilan ini berpotensi menjadi faktor penting dalam pembentukan persepsi transparansi dan kepercayaan.
+
+\subsection{Kepercayaan, Overtrust, dan Reliance dalam Sistem AI}
+
+Kepercayaan pengguna terhadap sistem otomatis telah lama menjadi fokus riset HCI dan interaksi manusia dengan otomasi. \textcite{lee2004trustautomation} mendefinisikan \textit{trust in automation} sebagai keyakinan bahwa sistem akan berperilaku secara andal dan dapat diprediksi dalam konteks tertentu. Mereka juga menekankan pentingnya \textit{appropriate reliance}, yaitu tingkat ketergantungan yang sebanding dengan kemampuan sistem.
+
+Dalam konteks sistem pendukung keputusan, \textcite{bussone2015role} menunjukkan bahwa penjelasan dapat meningkatkan kepercayaan, tetapi juga dapat meningkatkan risiko \textit{overreliance} ketika pengguna terlalu mengandalkan sistem meskipun sistem memiliki kelemahan. Temuan serupa muncul dalam studi \textcite{scharowski2023}, yang membedakan antara kepercayaan sikap dan ketergantungan perilaku. Penjelasan dapat meningkatkan kecenderungan mengikuti rekomendasi sistem tanpa selalu meningkatkan pemahaman.
+
+\textcite{leichtmann2023} dan \textcite{cheung2025humanfactors} menunjukkan bahwa XAI dapat memengaruhi faktor-faktor seperti kepercayaan, beban kognitif, dan pengambilan keputusan dalam tugas berisiko tinggi. Peningkatan kepercayaan tidak selalu diikuti peningkatan kinerja tugas sehingga kalibrasi kepercayaan (\textit{trust calibration}) menjadi tantangan. \textcite{morandini2023trust} juga menekankan bahwa persepsi transparansi dan keadilan memengaruhi kepercayaan, bukan hanya performa teknis.
+
+Dalam studi yang lebih spesifik terhadap LLM, \textcite{sharma2024whywouldyousuggest} menemukan bahwa kehadiran penalaran dapat meningkatkan kepercayaan subjektif pengguna terhadap jawaban model, bahkan ketika pengguna tidak selalu memeriksa isi penalaran secara mendalam. \textcite{chen2025revealingreasoning} menunjukkan bahwa pengungkapan penalaran dapat meningkatkan kepercayaan, tetapi sekaligus mengurangi kontribusi pengetahuan manusia dalam pengambilan keputusan, yang mengarah pada fenomena \textit{crowding out} pengetahuan manusia.
+
+% KELOMPOK 3: METODOLOGI & EVALUASI
+\section{Metodologi Evaluasi dan Analisis}
+
+\subsection{Pendekatan Penelitian dalam Studi Penjelasan AI}
+
+Pemilihan metode penelitian merupakan aspek penting dalam mengevaluasi efektivitas sistem XAI. Berdasarkan tinjauan literatur sistematis oleh \textcite{cappuccio2025}, studi mengenai \textit{Explanation User Interfaces} (XUI) dan \textit{Explainable AI} menggunakan berbagai pendekatan untuk mengevaluasi interaksi pengguna. Tabel \ref{tbl:jenis-userstudy} merangkum klasifikasi tipe studi yang umum digunakan dalam domain ini.
+
+\begin{table}[H]
+\centering
+\caption{Tipe pendekatan penelitian pada studi penjelasan AI \textcite{cappuccio2025}}
+\label{tbl:jenis-userstudy}
+\begin{tabular}{p{9cm} c}
+\midrule
+\textbf{Jenis Pendekatan Penelitian} & \textbf{Jumlah Studi (n)} \\ 
+\midrule
+\textit{Controlled experiment} & 53 \\
+\textit{Interview} & 28 \\
+\textit{User observation} & 18 \\
+\textit{Usability study} & 15 \\
+\textit{Survey} & 10 \\
+\textit{Focus group} & 4 \\
+\textit{Interactive feedback session} & 4 \\
+\textit{Wizard-of-Oz simulation} & 2 \\
+\textit{UI inspection / heuristic evaluation} & 2 \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+Data tersebut menunjukkan bahwa eksperimen terkontrol (\textit{controlled experiment}) merupakan metode yang paling dominan digunakan untuk memvalidasi hipotesis terkait dampak penjelasan AI terhadap pengguna.
+
+\subsection{Metode Evaluasi: Metrik Persepsi dan Perilaku}
+
+Evaluasi sistem XAI yang berorientasi pengguna umumnya menggunakan kombinasi metrik persepsi dan metrik perilaku. \textcite{hoffman2018metrics} mengusulkan sejumlah metrik untuk menilai kualitas penjelasan, termasuk \textit{explanation goodness}, pemahaman pengguna, dan perilaku dalam tugas. \textcite{alansari2024usercentered} meninjau berbagai studi XAI dan menemukan bahwa metrik yang sering digunakan meliputi kepercayaan, pemahaman, kegunaan, beban kerja, dan kinerja tugas.
+
+Metrik persepsi sering diukur menggunakan skala Likert untuk variabel seperti:
+\begin{enumerate}
+    \item Kepercayaan terhadap sistem;
+    \item Keterpahaman penjelasan;
+    \item Persepsi transparansi;
+    \item Keyakinan terhadap jawaban; dan
+    \item Kepuasan terhadap interaksi \parencite{mcgrath2025trust, cheung2025humanfactors}.
+\end{enumerate}
+
+Metrik perilaku mencakup antara lain:
+\begin{enumerate}
+    \item Pola klik terhadap elemen penjelasan (\textit{click behavior});
+    \item Waktu yang dihabiskan untuk membaca penalaran;
+    \item Perubahan keputusan sebelum dan sesudah melihat penjelasan; dan
+    \item Ketergantungan pada rekomendasi sistem \parencite{spillner2025, scharowski2023}.
+\end{enumerate}
+
+\textcite{lee2004trustautomation} menekankan bahwa kombinasi metrik sikap (misalnya skala Likert) dan metrik perilaku diperlukan untuk memahami \textit{appropriate reliance}. Dalam konteks LLM, pencatatan \textit{log interaksi} seperti klik pada tombol \textit{Show reasoning}, durasi tampilan penalaran, dan urutan navigasi antarmuka dapat memberikan gambaran tentang bagaimana pengguna menggunakan penalaran dalam praktik.
+
+\subsection{Model Statistik untuk Analisis Eksperimen}
+
+Analisis data dalam penelitian berbasis interaksi manusia dan sistem AI memerlukan pendekatan statistik yang mampu menangkap variasi antar partisipan dan antar stimulus. Dua model utama yang digunakan dalam penelitian ini adalah \textit{Linear Mixed Model} (LMM) dan \textit{Bradley--Terry Model} (BTM).
+
+\subsubsection{Linear Mixed Model (LMM)}
+
+\textit{Linear Mixed Model} digunakan untuk menganalisis data skala Likert karena model ini dapat menangani struktur data hierarkis dan efek acak antar partisipan maupun antar item \parencite{baayen2008mixed, barr2013random}.
+Dalam konteks penelitian ini, LMM digunakan untuk menguji pengaruh \textit{reasoning content} dan \textit{UI type} terhadap tingkat kepercayaan pengguna, sebagaimana ditunjukkan pada Persamaan \ref{eq:lmm}.
+
+\begin{equation}
+\text{trust\_score} = \beta_0 +
+\beta_1(\text{reasoning\_content}) +
+\beta_2(\text{ui\_type}) +
+u_{\text{participant}} +
+u_{\text{item}} + \varepsilon
+\label{eq:lmm}
+\end{equation}
+
+Persamaan \ref{eq:lmm} memodelkan efek tetap dari konten \textit{reasoning} dan jenis tampilan terhadap skor kepercayaan (\textit{trust score}), dengan efek acak ($u_{\text{participant}}$, $u_{\text{item}}$) yang mewakili perbedaan individual antar partisipan dan antar item stimulus.
+
+LMM dipilih karena fleksibel untuk data berulang dan memungkinkan interpretasi parameter yang langsung berkaitan dengan hipotesis eksperimental tanpa harus melakukan agregasi data per subjek.
+
+\subsubsection{Bradley--Terry Model (BTM)}
+
+Untuk menganalisis hasil perbandingan berpasangan (\textit{pairwise comparison}), penelitian ini menggunakan \textit{Bradley--Terry Model} \parencite{bradley1952rank, david1988statistical}.
+Model ini mengasumsikan bahwa setiap alternatif memiliki parameter \(\lambda\) yang mewakili kekuatan atau preferensinya; semakin besar nilai \(\lambda\), semakin tinggi probabilitas bahwa alternatif tersebut dipilih.
+
+\begin{equation}
+\Pr(A \succ B) =
+\frac{e^{\lambda_A}}{e^{\lambda_A} + e^{\lambda_B}}
+\label{eq:bt}
+\end{equation}
+
+Persamaan \ref{eq:bt} menunjukkan probabilitas bahwa respons \(A\) lebih disukai dibandingkan \(B\). Model ini cocok untuk menilai preferensi relatif terhadap kombinasi \textit{reasoning content} dan \textit{UI type}, tanpa bergantung pada skala absolut.
+
+% \subsubsection{Integrasi dengan Analisis Perilaku}
+
+% Kedua model tersebut dilengkapi dengan analisis perilaku berbasis data \textit{log}, seperti frekuensi pembukaan \textit{reasoning} dan durasi membaca.
+% Regresi tambahan digunakan untuk menilai hubungan antara perilaku dan penilaian kepercayaan, dengan model seperti pada Persamaan \ref{eq:trust_behavior}.
+
+% \begin{multline}
+% \text{trust\_score} \sim
+% \text{rt\_dwell\_reasoning} +
+% \text{is\_opened} +
+% \text{reasoning\_content} +
+% \text{ui\_type} \\
+% + (1|\text{participant})
+% \label{eq:trust_behavior}
+% \end{multline}
+
+% Persamaan \ref{eq:trust_behavior} digunakan untuk menilai sejauh mana perilaku eksploratif (misalnya membuka atau membaca \textit{reasoning}) berhubungan dengan tingkat kepercayaan pengguna terhadap sistem.

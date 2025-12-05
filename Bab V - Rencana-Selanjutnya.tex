@@ -1,0 +1,285 @@
+% ============================================================================================
+% BAB V RENCANA SELANJUTNYA
+% ============================================================================================
+\chapter{RENCANA SELANJUTNYA}
+\label{chap:rencana-selanjutnya}
+
+Bab ini menjabarkan langkah-langkah operasional yang akan ditempuh untuk merealisasikan desain eksperimen. Pembahasan diawali dengan spesifikasi lingkungan pengembangan serta estimasi kebutuhan sumber daya, baik waktu maupun biaya. Selanjutnya, strategi pengujian sistem dan validasi data dipaparkan untuk menjamin reliabilitas instrumen penelitian. Bagian akhir bab ini memetakan potensi risiko teknis dan operasional yang mungkin muncul beserta strategi mitigasi yang dipersiapkan untuk memastikan kelancaran jalannya eksperimen.
+
+\section{Rencana Implementasi}
+
+\subsection{Lingkungan dan Alat yang Diperlukan}
+
+Pembangunan sistem eksperimen menggunakan perangkat keras dan perangkat lunak standar dalam pengembangan aplikasi web. Rincian spesifikasi teknis dan alat yang digunakan dalam lingkungan pengembangan disajikan pada Tabel \ref{tbl:lingkungan}.
+
+\begin{table}[H]
+\centering
+\caption{Lingkungan dan alat pengembangan sistem eksperimen}
+\label{tbl:lingkungan}
+\begin{tabular}{p{4cm} p{9cm}}
+\midrule
+\textbf{Kategori} & \textbf{Spesifikasi / Alat yang Digunakan} \\ 
+\midrule
+Bahasa pemrograman & \textit{TypeScript} (aplikasi web) dan \textit{Python 3.11} (analisis data) \\ 
+\midrule
+Kerangka kerja \textit{full-stack} & \textit{Next.js} (berbasis \textit{React}) untuk \textit{frontend} dan \textit{API routes} sebagai \textit{backend} \\ 
+\midrule
+Pustaka gaya antarmuka & \textit{Tailwind CSS} untuk perancangan antarmuka \\ 
+\midrule
+Basis data & \textit{Supabase} (layanan \textit{backend-as-a-service} berbasis \textit{PostgreSQL}) untuk autentikasi pengguna, penyimpanan data partisipan, dan \textit{log} interaksi \\ 
+\midrule
+Penyimpanan \textit{reasoning} & Berkas \textit{TypeScript} (.ts) berisi konstanta variasi konten dan konfigurasi tampilan \textit{reasoning} \\ 
+\midrule
+Penyedia LLM & \textit{OpenRouter} untuk menghasilkan jawaban dan \textit{reasoning} secara dinamis pada tahap eksperimen \\ 
+\midrule
+Pelacakan perilaku & \textit{PostHog} untuk pencatatan rekaman sesi peserta (\textit{session replay}) \\ 
+\midrule
+\textit{Hosting} & \textit{DigitalOcean} (\textit{droplet} atau \textit{app platform}) untuk menjalankan aplikasi \textit{Next.js} \\ 
+\midrule
+Kontrol versi & \textit{Git} dan repositori \textit{GitHub} pribadi untuk manajemen kode sumber \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+% \section{Tahapan Implementasi}
+
+% Tahapan implementasi dirancang agar selaras dengan alur penelitian. Implementasi dibagi menjadi tiga fase utama berikut.
+
+% \subsection{Fase 1 — Sebelum Eksperimen (Perancangan dan Persiapan)}
+
+% \begin{enumerate}[label=\alph*.]
+%   \item Perumusan kebutuhan dan variabel penelitian \\
+%   Menyusun daftar variabel persepsi dan perilaku, menentukan delapan kondisi \textit{reasoning}, serta menetapkan struktur stimulus (skenario–instruksi–contoh pertanyaan).
+
+%   \item Pengembangan platform eksperimen \\
+%   Membangun antarmuka web (\textit{Next.js}), modul pemanggilan LLM, tampilan \textit{reasoning} sesuai kondisi, modul Likert, modul \textit{pairwise}, dan sistem penyimpanan data (\textit{Supabase} + \textit{PostHog session replay}).
+
+%   \item Integrasi komponen pendukung \\
+%   Menghubungkan platform dengan mekanisme pendaftaran, \textit{informed consent}, \textit{pre-questionnaire}, dan \textit{post-questionnaire} berbasis \textit{Google Form}.
+
+%   \item Pengujian internal \\
+%   Melakukan \textit{pilot test} untuk memverifikasi pemanggilan LLM, stabilitas tampilan \textit{reasoning}, pengacakan kondisi, serta pencatatan \textit{event logging}.
+
+%   \item Rekrutmen partisipan \\
+%   Menyiapkan materi publikasi, distribusi informasi, dan alur akses peserta menggunakan kode partisipan.
+% \end{enumerate}
+
+% \subsection{Fase 2 — Pelaksanaan Eksperimen (Interaksi dan Pengumpulan Data)}
+
+% \begin{enumerate}[label=\alph*.]
+%   \item Distribusi \textit{pre-questionnaire} \\
+%   Peserta mengisi formulir awal untuk mencatat latar belakang dan pengalaman menggunakan AI.
+
+%   \item Sesi interaksi pada platform \\
+%   Peserta membuka skenario, mengajukan pertanyaan, menerima jawaban dan \textit{reasoning} hasil pemanggilan LLM secara langsung, lalu memberikan penilaian Likert atau menentukan preferensi \textit{pairwise}.
+
+%   \item Pencatatan \textit{log} dan \textit{session replay} \\
+%   Sistem menyimpan metrik perilaku (klik, durasi \textit{reasoning} terbuka, waktu menuju penilaian, urutan navigasi) serta rekaman \textit{PostHog} untuk validasi perilaku.
+
+%   \item Distribusi \textit{post-questionnaire} \\
+%   Peserta menilai pengalaman akhir, persepsi transparansi, kualitas \textit{reasoning}, serta tampilan antarmuka.
+% \end{enumerate}
+
+% \subsection{Fase 3 — Sesudah Eksperimen (Pengolahan dan Analisis)}
+
+% \begin{enumerate}[label=\alph*.]
+%   \item Pembersihan dan verifikasi data \\
+%   Menggabungkan data \textit{log}, data Likert, data \textit{pairwise}, dan hasil \textit{questionnaire} untuk memastikan kelengkapan serta mendeteksi anomali melalui \textit{session replay}.
+
+%   \item Analisis statistik \\
+%   Menjalankan analisis LMM untuk data Likert dan analisis Bradley--Terry untuk data \textit{pairwise}, serta analisis korelasional antara perilaku eksplorasi dan penilaian kepercayaan.
+
+%   \item Penyusunan laporan dan interpretasi \\
+%   Menyusun temuan awal, membuat visualisasi, dan menyiapkan ringkasan hasil untuk bab analisis dan bab pembahasan.
+% \end{enumerate}
+
+\subsection{Estimasi Waktu dan Biaya}
+
+Pelaksanaan proyek diperkirakan memakan waktu total sekitar 12 minggu, dengan pembagian kegiatan seperti ditunjukkan pada Tabel~\ref{tbl:waktu}. Durasi ini mempertimbangkan proses pengembangan platform, integrasi \textit{logging} (termasuk \textit{PostHog session replay}), rekrutmen partisipan, serta waktu yang dibutuhkan untuk pelaksanaan eksperimen.
+
+\begin{table}[H]
+\centering
+\caption{Perkiraan waktu pelaksanaan proyek (12 minggu)}
+\label{tbl:waktu}
+\begin{tabular}{p{5cm} c p{4.5cm}}
+\midrule
+\textbf{Kegiatan} & \textbf{Durasi (minggu)} & \textbf{\textit{Output} Utama} \\ 
+\midrule
+Perumusan variabel dan kurasi skenario & 1 & Daftar skenario, instruksi, dan format pertanyaan terkurasi \\ 
+\midrule
+Pengembangan platform eksperimen (\textit{Next.js} + \textit{Supabase}) & 4 & \textit{Frontend}, \textit{backend}, basis data, dan modul \textit{logging} berfungsi penuh \\ 
+\midrule
+Pengujian internal dan \textit{pilot test} & 1 & Validasi fungsi sistem dan stabilitas \textit{event logging} \\ 
+\midrule
+Rekrutmen dan penjadwalan partisipan & 2 & Daftar partisipan siap mengikuti eksperimen \\ 
+\midrule
+Pelaksanaan eksperimen dan pengumpulan data & 2 & Data Likert, \textit{pairwise}, dan data perilaku terkumpul \\ 
+\midrule
+Analisis awal dan penyusunan laporan & 2 & Ringkasan temuan awal dan struktur laporan analisis \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+Berikut merupakan perkiraan biaya yang diperlukan untuk pelaksanaan eksperimen.
+
+\begin{table}[H]
+\centering
+\caption{Perkiraan biaya pelaksanaan eksperimen}
+\label{tbl:biaya}
+\begin{tabular}{p{3cm} p{6cm} p{3cm}}
+\midrule
+\textbf{Komponen} & \textbf{Keterangan} & \textbf{Perkiraan (Rp)} \\ 
+\midrule
+\textit{Hosting} (\textit{DigitalOcean}) & Menggunakan kredit gratis sebesar 200 USD & 0 \\ 
+\midrule
+\textit{Supabase Database} & \textit{Tier} gratis mencukupi untuk kebutuhan eksperimen & 0 \\ 
+\midrule
+\textit{PostHog Analytics} & Paket komunitas tanpa biaya, termasuk \textit{session replay} & 0 \\ 
+\midrule
+API \textit{OpenRouter} & Estimasi 50.000 token \textit{input} + 20.000 token \textit{output} & 217.100 \\ 
+\midrule
+Kompensasi partisipan & 100 partisipan × Rp50.000 & 5.010.000 \\ 
+\midrule
+Cadangan biaya tambahan & \textit{Upgrade} layanan, uji coba, dan \textit{overhead} kecil & 501.000 \\ 
+\midrule
+\textbf{Total} &  & \textbf{5.728.100} \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+Total biaya eksperimen diperkirakan sekitar \textbf{Rp5.728.100}.
+
+\section{Desain Pengujian dan Evaluasi}
+
+Evaluasi sistem dilakukan untuk menilai apakah eksperimen berjalan sesuai rancangan dan menghasilkan data yang dapat dipercaya. Evaluasi dibagi menjadi dua tahap, yaitu verifikasi teknis sistem dan validasi eksperimental.
+
+\subsection{Verifikasi Sistem}
+
+Verifikasi berfokus pada aspek fungsionalitas dan keandalan platform, meliputi:
+\begin{enumerate}
+    \item Konsistensi tampilan \textit{reasoning} antarpeserta untuk kondisi yang sama;
+    \item Ketepatan pencatatan \textit{log} interaksi (klik, waktu baca, urutan aksi) di basis data (\textit{Supabase}) dan \textit{event} analitik di \textit{PostHog};
+    \item Kinerja antarmuka (waktu respons dan kestabilan selama interaksi) pada lingkungan \textit{hosting} yang digunakan;
+    \item Ketepatan penyimpanan data hasil Likert, data \textit{pairwise}, serta pengelolaan identitas partisipan secara anonim.
+\end{enumerate}
+
+Verifikasi dilakukan melalui:
+\begin{enumerate}
+    \item Uji fungsi (\textit{smoke test}) terhadap seluruh alur utama (\textit{login}, sesi Likert, sesi \textit{pairwise}, penyimpanan data);
+    \item Pemeriksaan integritas data (tidak ada baris duplikat, nilai kosong pada kolom kunci, dan kecocokan jumlah percobaan per partisipan);
+    \item Peninjauan sampel sesi menggunakan \textit{PostHog session replay} untuk memastikan alur visual sesuai dengan \textit{log} yang tercatat, dilakukan secara \textit{sampling} (misalnya 5--10\% sesi) agar tidak perlu meninjau seluruh partisipan satu per satu.
+\end{enumerate}
+
+\subsection{Validasi Eksperimen}
+
+Validasi difokuskan pada apakah instrumen dan data yang terkumpul benar-benar mencerminkan variabel yang diteliti. Beberapa langkah yang direncanakan adalah sebagai berikut.
+
+\begin{enumerate}
+    \item Validasi perilaku \\
+    Menganalisis keterkaitan antara indikator perilaku (misalnya frekuensi klik \textit{reasoning}, durasi membaca \textit{reasoning}, dan waktu respons) dengan skor persepsi yang relevan. Tujuannya memastikan bahwa pola perilaku selaras dengan interpretasi variabel, misalnya:
+    \begin{enumerate}
+        \item Peserta yang sering membuka \textit{reasoning} dan membaca lebih lama menunjukkan pola skor kepercayaan atau keterpahaman yang berbeda dibandingkan yang jarang membuka \textit{reasoning};
+        \item Durasi interaksi yang sangat singkat atau pola klik yang tidak wajar dapat diidentifikasi sebagai kandidat data yang perlu disaring.
+    \end{enumerate}
+
+    \item Validasi manipulasi kondisi \\
+    Memeriksa apakah delapan kondisi eksperimental (kombinasi konten dan tampilan \textit{reasoning}) benar-benar terealisasi di data:
+    \begin{enumerate}
+        \item Distribusi partisipan per kondisi seimbang atau masih dalam batas yang dapat diterima;
+        \item Tidak ada kondisi yang mengalami kegagalan fungsi dominan (misalnya \textit{reasoning} tidak muncul, tombol tidak dapat diklik);
+        \item Hasil pengecekan silang antara konfigurasi kondisi dan \textit{log} UI (misalnya jumlah \textit{event} \texttt{show\_reasoning} sesuai dengan kondisi \textit{visible} atau \textit{reveal}).
+    \end{enumerate}
+
+    \item Validasi kualitas data \\
+    Menerapkan kriteria eksklusi sederhana, seperti:
+    \begin{enumerate}
+        \item Respons yang diisi dalam waktu terlalu singkat untuk dibaca secara rasional;
+        \item Pola jawaban Likert yang konstan ekstrem (misalnya selalu 1 atau selalu 7) tanpa variasi;
+        \item Sesi yang terputus di tengah dan tidak menyelesaikan jumlah \textit{item} minimal.
+    \end{enumerate}
+\end{enumerate}
+
+\section{Analisis Risiko dan Mitigasi}
+
+\subsection{Identifikasi Risiko}
+
+Beberapa risiko yang dapat memengaruhi kelancaran eksperimen dirangkum dalam Tabel \ref{tbl:risiko}.
+
+\begin{longtable}{p{3cm} p{3.5cm} p{6cm}}
+\caption{Identifikasi risiko dan rencana mitigasi}\label{tbl:risiko} \\
+\midrule
+\textbf{Risiko} & \textbf{Dampak Potensial} & \textbf{Rencana Mitigasi} \\
+\midrule
+\endfirsthead
+
+\caption[]{Identifikasi risiko dan rencana mitigasi (lanjutan)} \\
+\midrule
+\textbf{Risiko} & \textbf{Dampak Potensial} & \textbf{Rencana Mitigasi} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+
+\midrule
+\endlastfoot
+
+% === Table Data ===
+Gangguan pada proses pemanggilan LLM (\textit{live call}) &
+Respons terlambat, \textit{reasoning} tidak muncul, atau percakapan terputus &
+Menerapkan mekanisme \textit{retry}, batas waktu (\textit{timeout}), dan penyajian pesan darurat; menyimpan data \textit{input} lokal agar respons tetap dapat direkonstruksi. \\
+\midrule
+
+Kegagalan pencatatan \textit{log} perilaku &
+Durasi baca, klik \textit{reasoning}, atau urutan aksi tidak terekam &
+Menggunakan pencatatan ganda (\textit{client–server}), validasi format data, serta pemeriksaan sampel melalui \textit{session replay}. \\
+\midrule
+
+Partisipan tidak memahami instruksi &
+Isian Likert dan \textit{pairwise} tidak mencerminkan persepsi sebenarnya &
+Memberikan instruksi visual, contoh interaksi, dan satu skenario latihan sebelum sesi utama. \\
+\midrule
+
+Gangguan koneksi internet partisipan &
+Respons gagal terkirim atau \textit{log} tidak lengkap &
+Memanfaatkan \textit{local buffer}, sinkronisasi ulang otomatis, dan antrean data sementara sebelum dikirim ke \textit{Supabase}. \\
+\midrule
+
+Kinerja sistem tidak stabil saat beban tinggi &
+Waktu muat melambat, \textit{reasoning} terlambat, atau komponen UI tidak merespons &
+Menggunakan \textit{caching} ringan, optimasi permintaan API, serta pemantauan performa melalui \textit{dashboard PostHog} dan \textit{Supabase}. \\
+\midrule
+
+Kesalahan penyimpanan hasil Likert atau preferensi &
+Data penilaian hilang atau tidak lengkap &
+Melakukan validasi \textit{server-side} untuk setiap transaksi, pengecekan \textit{checksum}, dan pengiriman ulang jika gagal. \\
+\midrule
+
+Data perilaku tidak sesuai dengan interpretasi analisis &
+Analisis tidak dapat dilakukan atau tidak akurat &
+Mengombinasikan \textit{log} otomatis dengan \textit{sampling session replay} untuk memastikan bahwa perilaku tercatat sesuai skenario. \\
+\midrule
+
+Masukan pengguna yang tidak sesuai instruksi (pertanyaan tidak relevan) &
+Variasi \textit{reasoning} menjadi tidak konsisten antarpartisipan &
+Memberikan instruksi yang jelas dan contoh pertanyaan, serta mendesain skenario yang membatasi ruang pertanyaan tanpa membatasi kreativitas. \\
+\midrule
+
+Batas kuota layanan (\textit{Supabase}, \textit{PostHog}, layanan \textit{hosting}) &
+Platform menjadi lambat atau tidak stabil ketika eksperimen berlangsung &
+Menggunakan \textit{tier} gratis \textit{Supabase} dan \textit{PostHog} yang memadai untuk beban eksperimen; memantau kuota secara berkala; menyiapkan opsi peningkatan minimal jika diperlukan. \\
+
+\end{longtable}
+
+\subsection{Strategi Mitigasi Umum}
+
+Strategi mitigasi umum yang diterapkan dalam eksperimen meliputi:
+
+\begin{enumerate}
+    \item Melakukan \textit{pilot test} untuk memastikan semua komponen UI, penilaian, dan \textit{log} bekerja sebagaimana mestinya;
+    \item Menggunakan \textit{session replay} secara \textit{sampling} (5--10\%) untuk memverifikasi integritas data tanpa perlu memeriksa seluruh sesi satu per satu;
+    \item Memonitor performa platform melalui \textit{dashboard PostHog} dan \textit{Supabase} untuk mendeteksi anomali selama eksperimen berlangsung;
+    \item Mendokumentasikan arsitektur teknis, format \textit{log}, dan prosedur penyimpanan data agar setiap sesi dapat direplikasi dan diaudit;
+    \item Mengandalkan redundansi penyimpanan sisi klien (\textit{in-memory buffer} atau \textit{local storage}) sebelum data dikirim ke \textit{Supabase}.
+\end{enumerate}

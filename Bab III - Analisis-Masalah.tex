@@ -1,0 +1,241 @@
+% ============================================================================================
+% BAB III ANALISIS MASALAH
+% ============================================================================================
+\chapter{ANALISIS MASALAH}
+\label{chap:analisis-masalah}
+
+Bab ini menguraikan analisis mendalam mengenai permasalahan yang melatarbelakangi penelitian. Pembahasan diawali dengan tinjauan terhadap kondisi antarmuka sistem AI saat ini, khususnya variasi tampilan penalaran pada berbagai \textit{large language model}. Selanjutnya, analisis kebutuhan dilakukan untuk memetakan spesifikasi fungsional dan nonfungsional dari instrumen eksperimen yang diperlukan. Bagian akhir bab ini membahas evaluasi alternatif pendekatan penelitian serta justifikasi pemilihan metode eksperimen terkontrol sebagai solusi utama untuk menjawab pertanyaan penelitian.
+
+\section{Analisis Kondisi Saat Ini}
+
+Perkembangan \textit{Large Language Models} (LLM) telah menghadirkan dimensi baru dalam desain interaksi sistem AI. Berbagai model kini mulai menampilkan proses penalaran internal (\textit{reasoning}) sebagai bagian integral dari antarmuka pengguna. Namun, cara penampilan \textit{reasoning} tersebut berbeda-beda antarsistem dan belum memiliki landasan konseptual yang seragam.
+
+Secara garis besar, literatur menunjukkan tiga fenomena utama. Pertama, LLM mampu menghasilkan \textit{chain of thought} yang tampak logis, tetapi penjelasan tersebut tidak selalu \textit{faithful} terhadap proses inferensi internal model \parencite{turpin2023lmdonotthink, chen2025reasoningmodels}. Kedua, keberadaan \textit{reasoning}, bahkan ketika tidak selalu dibaca secara mendalam, dapat meningkatkan kepercayaan dan persepsi kecerdasan sistem bagi pengguna \parencite{sharma2024whywouldyousuggest, chen2025revealingreasoning}. Ketiga, desain tampilan \textit{reasoning}, termasuk urutan, gaya, dan mekanisme pengungkapan, berperan sebagai \textit{trustworthiness cue} yang memengaruhi cara pengguna menafsirkan kemampuan sistem \parencite{liao2022responsibletrust, spillner2025}.
+
+Perbedaan tampilan \textit{reasoning} dapat diamati secara nyata pada berbagai LLM kontemporer. Setiap sistem mengadopsi strategi visualisasi \textit{reasoning} yang berbeda, mulai dari \textit{reasoning} terbuka sampai \textit{reasoning} semiterbuka di balik interaksi tambahan.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/deepseek.jpg}
+    \caption{Tampilan \textit{reasoning} pada \textit{DeepSeek}. Sistem ini menampilkan \textit{reasoning} secara langsung dan bertahap (\textit{streaming}) sehingga pengguna dapat mengikuti alur penalaran sejak awal proses.}
+    \label{fig:deepseek}
+\end{figure}
+
+\textit{DeepSeek} menggunakan pendekatan \textit{reasoning} terbuka. Ketika proses dimulai, bagian \textit{reasoning} secara otomatis terbuka dan menampilkan langkah-langkah penalaran model secara langsung (\textit{streaming}) bersamaan dengan kemunculan jawaban akhir. Pengguna dapat melihat cara sistem membangun argumen dan memperbarui \textit{reasoning} secara bertahap. Antarmuka juga menyediakan opsi untuk menyembunyikan kembali (\textit{collapse}) bagian \textit{reasoning} sehingga pengguna dapat memilih untuk memantau proses berpikir model atau hanya melihat hasil akhir.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/gpt.jpg}
+    \caption{Tampilan \textit{reasoning} pada \textit{ChatGPT}. Sistem ini menampilkan ringkasan \textit{reasoning} selama proses berlangsung dan menyediakan opsi untuk membuka versi lengkapnya.}
+    \label{fig:gpt}
+\end{figure}
+
+\textit{ChatGPT} menampilkan \textit{reasoning} dalam bentuk semiterbuka. Selama proses berlangsung, sistem memperlihatkan ringkasan penalaran, misalnya ``\textit{Memberikan panduan diet aman tanpa kelaparan}'', yang dapat diklik untuk menampilkan \textit{reasoning} lebih lengkap. Pendekatan ini menjaga keseimbangan antara keterbacaan dan transparansi proses berpikir model.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/grok.jpg}
+    \caption{Tampilan \textit{reasoning} pada \textit{Grok}. Sistem ini menampilkan proses \textit{reasoning} secara singkat, seperti segmen ``\textit{Memahami permintaan}''.}
+    \label{fig:grok}
+\end{figure}
+
+Pada \textit{Grok}, \textit{reasoning} ditampilkan secara semiterbuka melalui narasi singkat seperti ``\textit{Memahami permintaan}'' atau ``\textit{Analyzing context}''. \textit{Reasoning} ini muncul selama model memproses masukan pengguna.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/gemini.jpg}
+    \caption{Tampilan \textit{reasoning} pada \textit{Gemini}. Sistem ini menggunakan indikator visual seperti ``\textit{Investigating...}'' yang menandakan model sedang berpikir.}
+    \label{fig:gemini}
+\end{figure}
+
+Pada \textit{Gemini}, \textit{reasoning} tidak langsung terlihat. Sistem menggunakan indikator seperti ``\textit{Thinking...}'' atau frasa dinamis lain yang memberi kesan bahwa proses kognitif sedang berlangsung. Pendekatan ini menyampaikan adanya aktivitas berpikir tanpa mengungkap isi \textit{reasoning} secara rinci.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.9\textwidth]{image/qwen.jpg}
+    \caption{Tampilan \textit{reasoning} pada \textit{Qwen3-Max}. Sistem menampilkan label proses berpikir seperti ``\textit{Thinking...}'' bersama status token atau kapasitas model.}
+    \label{fig:qwen}
+\end{figure}
+
+Sementara itu, \textit{Qwen3-Max} mengadopsi pendekatan tertutup dengan menampilkan label ``\textit{Thinking...}'' dan indikator token aktif yang berfungsi sebagai tanda bahwa model sedang melakukan proses \textit{reasoning} tanpa menampilkan langkah-langkah penalaran secara eksplisit.
+
+Variasi ini menunjukkan bahwa tampilan \textit{reasoning} merupakan bagian dari strategi penyampaian informasi yang memengaruhi persepsi transparansi dan kepercayaan pengguna. Kombinasi variasi konten \textit{reasoning} (\textit{faithful} atau \textit{persuasive}) dan variasi tampilan \textit{reasoning} (\textit{visible}, \textit{reveal}, \textit{placeholder}, atau tanpa \textit{reasoning}) menjadi dasar untuk menilai pembentukan persepsi dan perilaku pengguna selama interaksi dengan sistem AI.
+
+Dari sisi teori, literatur juga menunjukkan beberapa pola penting:
+\begin{enumerate}
+    \item \textit{Reasoning} yang koheren secara linguistik dapat meningkatkan kepercayaan meskipun tidak sepenuhnya \textit{faithful} \parencite{turpin2023lmdonotthink, chen2025reasoningmodels};
+    \item Penjelasan yang ditampilkan dapat mengalihkan pengguna dari penilaian mandiri dan mendorong \textit{crowding out} pengetahuan manusia \parencite{chen2025revealingreasoning};
+    \item Tampilan penjelasan bertindak sebagai sinyal transparansi dan keandalan yang memengaruhi \textit{attitudinal trust} dan \textit{behavioral reliance} \parencite{bussone2015role, liao2022responsibletrust}.
+\end{enumerate}
+
+Relasi antara \textit{faithful reasoning} dan \textit{persuasive reasoning}, potensi \textit{overtrust} dan \textit{overreliance}, serta kebutuhan untuk menilai persepsi dan perilaku pengguna menunjukkan adanya kesenjangan empiris. Hubungan antara konten \textit{reasoning} dan tampilan \textit{reasoning} dalam satu kerangka eksperimen terpadu masih jarang dioperasionalisasikan secara eksplisit.
+
+Berdasarkan analisis kondisi tersebut, masalah-masalah utama yang melatarbelakangi penelitian ini dirangkum pada Tabel \ref{tbl:daftar-masalah}.
+
+\begin{table}[H]
+\centering
+\caption{Daftar masalah penelitian terkait transparansi \textit{reasoning} pada LLM}
+\label{tbl:daftar-masalah}
+\begin{tabular}{p{1.5cm} p{6cm} p{6cm}}
+\midrule
+\textbf{Kode} & \textbf{Uraian Masalah} & \textbf{Dampak terhadap Penelitian} \\ 
+\midrule
+M-01 & 
+Ketidaksesuaian antara penjelasan yang dihasilkan (\textit{generated reasoning}) dengan proses inferensi internal model. & 
+Penjelasan yang tampak logis dan meyakinkan (\textit{persuasive}) berpotensi menyesatkan pengguna jika tidak mencerminkan fakta atau proses sebenarnya (\textit{unfaithful}), sehingga validitas transparansi menjadi rancu. \\ 
+\midrule
+M-02 & 
+Kecenderungan pengguna mengalami \textit{overtrust} akibat keberadaan fitur \textit{reasoning}. & 
+Pengguna berisiko menurunkan kewaspadaan dan menerima jawaban yang salah hanya karena adanya tampilan langkah berpikir, yang mengarah pada bias otomatisasi dan \textit{crowding out} pengetahuan manusia. \\ 
+\midrule
+M-03 & 
+Variasi desain antarmuka \textit{reasoning} antarplatform belum memiliki landasan dampak kognitif yang jelas. & 
+Perbedaan strategi tampilan (terbuka, tersembunyi, atau sekadar indikator) dapat memanipulasi persepsi transparansi secara berbeda, namun belum ada pedoman desain yang teruji secara empiris mengenai format yang paling optimal. \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+Masalah M-01 berkaitan dengan fenomena halusinasi dalam proses \textit{chain of thought}. \textcite{turpin2023lmdonotthink} menyoroti bahwa model sering kali menghasilkan rasionalisasi \textit{post hoc}, yaitu menyusun alasan yang mendukung jawaban yang sudah dipilih sebelumnya, alih-alih menampilkan alur logika yang sebenarnya. Akibatnya, \textit{reasoning} yang ditampilkan di antarmuka sering kali bersifat persuasif secara linguistik tetapi tidak \textit{faithful} terhadap mekanisme model, yang menciptakan ilusi transparansi bagi pengguna.
+
+Masalah M-02 muncul dari respons psikologis pengguna terhadap elemen transparansi. \textcite{sharma2024whywouldyousuggest} menemukan bahwa keberadaan penjelasan heuristik dapat meningkatkan persepsi kecerdasan sistem secara instan. Kondisi ini diperparah oleh fenomena yang disebut \textcite{chen2025revealingreasoning} sebagai \textit{crowding out}, di mana pengguna berhenti menggunakan pengetahuan mereka sendiri dan bergantung sepenuhnya pada narasi AI. Hal ini menyulitkan upaya untuk membedakan antara kepercayaan yang terkalibrasi dengan baik dan kepercayaan buta (\textit{blind trust}).
+
+Masalah M-03 menyoroti ketidakkonsistenan strategi desain pada produk LLM komersial seperti \textit{DeepSeek}, \textit{Gemini}, dan \textit{ChatGPT}. Sebagaimana dijelaskan pada bagian analisis kondisi saat ini, setiap platform menggunakan mekanisme pengungkapan yang berbeda—mulai dari \textit{streaming} transparan hingga indikator tersembunyi. \textcite{spillner2025} mengindikasikan bahwa elemen visual ini bertindak sebagai sinyal kepercayaan (\textit{trustworthiness cues}). Tanpa pemahaman mengenai dampak kognitif dari masing-masing gaya tampilan, desain antarmuka berisiko memicu persepsi yang bias tanpa meningkatkan pemahaman aktual pengguna.
+
+\section{Analisis Kebutuhan}
+
+\subsection{Identifikasi Masalah Pengguna}
+
+Dari perspektif pengguna, beberapa masalah yang relevan dengan penelitian ini dapat diidentifikasi sebagai berikut.
+\begin{enumerate}
+    \item \textit{Reasoning} yang dihasilkan LLM berpotensi mengandung halusinasi atau \textit{unfaithful reasoning}, yaitu penjelasan yang tampak logis tetapi tidak mencerminkan proses inferensi internal maupun fakta sebenarnya.
+    \item Perbedaan cara penampilan \textit{reasoning} (langsung terlihat dan perlu di-\textit{reveal}) dapat memicu bias persepsi terhadap transparansi dan kecerdasan sistem, meskipun isi jawaban utama identik.
+    \item Pengguna berisiko mengalami \textit{overtrust} dan \textit{automation bias}, yaitu terlalu mengandalkan \textit{reasoning} tanpa pemeriksaan kritis atau verifikasi tambahan.
+    \item Interaksi pengguna dengan \textit{reasoning} dalam antarmuka \textit{chatbot} saat ini belum banyak dipetakan secara sistematis sehingga pola pembukaan dan penutupan \textit{reasoning}, durasi membaca, serta preferensi tampilan belum jelas kaitannya dengan kepercayaan.
+\end{enumerate}
+
+\subsection{Kebutuhan Fungsional}
+
+Agar pertanyaan penelitian dapat dijawab secara terukur, eksperimen ini memerlukan sebuah sistem survei berbasis web. Rincian kebutuhan fungsional sistem disajikan pada Tabel \ref{tbl:kebutuhan-fungsional}.
+
+\begin{longtable}{p{1.5cm} p{11.5cm}}
+\caption{Daftar kebutuhan fungsional sistem eksperimen}\label{tbl:kebutuhan-fungsional} \\
+\midrule
+\textbf{Kode} & \textbf{Deskripsi Kebutuhan} \\
+\midrule
+\endfirsthead
+
+\caption[]{Daftar kebutuhan fungsional sistem eksperimen (lanjutan)} \\
+\midrule
+\textbf{Kode} & \textbf{Deskripsi Kebutuhan} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{2}{r}{\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+
+\midrule
+\endlastfoot
+
+F-01 & Menyediakan antarmuka \textit{chatbot} berbasis web yang menyerupai interaksi dengan LLM, dengan skenario tugas dan respons yang dikendalikan peneliti. \\
+\midrule
+F-02 & Menyajikan jawaban utama yang identik untuk semua kondisi sehingga perbedaan persepsi dapat ditelusuri pada konten dan tampilan \textit{reasoning}, bukan pada isi jawaban. \\
+\midrule
+F-03 & Mendukung beberapa kondisi tampilan \textit{reasoning}, mencakup kondisi kontrol (tanpa \textit{reasoning}), \textit{visible}, \textit{reveal}, dan \textit{dummy placeholder}. \\
+\midrule
+F-04 & Memungkinkan manipulasi konten \textit{reasoning} sehingga dapat dibedakan antara stimulus yang \textit{faithful} dan yang \textit{persuasive} (meyakinkan namun halusinatif). \\
+\midrule
+F-05 & Melakukan pengacakan (\textit{randomization}) kondisi \textit{reasoning} yang diterima partisipan secara otomatis sesuai desain eksperimen. \\
+\midrule
+F-06 & Mengumpulkan data persepsi partisipan menggunakan instrumen skala Likert dan mekanisme penilaian \textit{pairwise} terhadap pasangan kondisi. \\
+\midrule
+F-07 & Mencatat \textit{log} interaksi secara otomatis dan rinci, termasuk klik pada elemen \textit{reasoning}, durasi waktu membaca, dan urutan tindakan dalam sesi. \\
+\end{longtable}
+
+\subsection{Kebutuhan Nonfungsional}
+
+Selain kebutuhan fungsional, sistem eksperimen perlu memenuhi batasan kualitas yang didefinisikan dalam kebutuhan nonfungsional pada Tabel \ref{tbl:kebutuhan-nonfungsional}.
+
+\begin{longtable}{p{1.5cm} p{3cm} p{8.5cm}}
+\caption{Daftar kebutuhan nonfungsional sistem eksperimen}\label{tbl:kebutuhan-nonfungsional} \\
+\midrule
+\textbf{Kode} & \textbf{Kategori} & \textbf{Deskripsi Kebutuhan} \\
+\midrule
+\endfirsthead
+
+\caption[]{Daftar kebutuhan nonfungsional sistem eksperimen (lanjutan)} \\
+\midrule
+\textbf{Kode} & \textbf{Kategori} & \textbf{Deskripsi Kebutuhan} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{Bersambung ke halaman berikutnya}} \\
+\endfoot
+
+\midrule
+\endlastfoot
+
+NF-01 & Kinerja & Waktu respons antarmuka harus cukup rendah (latensi minimal) agar alur interaksi pengguna tidak terganggu. \\
+\midrule
+NF-02 & Keandalan & Pencatatan \textit{log} harus konsisten, akurat, dan memiliki toleransi terhadap gangguan koneksi internet ringan. \\
+\midrule
+NF-03 & Kegunaan & Antarmuka harus sederhana, intuitif, dan tidak menambah beban kognitif eksternal di luar tugas utama eksperimen. \\
+\midrule
+NF-04 & Keamanan & Data partisipan harus disimpan secara anonim, terenkripsi, dan hanya digunakan untuk keperluan analisis penelitian. \\
+\midrule
+NF-05 & Reproduksibilitas & Konfigurasi eksperimen harus dapat diekspor atau diulang untuk memungkinkan replikasi studi pada populasi berbeda. \\
+\end{longtable}
+
+\section{Analisis Pemilihan Solusi}
+
+\subsection{Alternatif Pendekatan Penelitian}
+
+Berdasarkan tinjauan literatur pada Bab \ref{chap:studi-literatur} (Tabel \ref{tbl:jenis-userstudy}), terdapat berbagai metode untuk mengevaluasi interaksi pengguna. Dari kategori tersebut, tiga pendekatan yang paling relevan dengan konteks penelitian ini dianalisis sebagai berikut.
+
+\begin{enumerate}
+    \item \textit{Controlled experiment} \\
+    Pendekatan ini memberikan kendali terhadap variabel independen seperti konten dan tampilan \textit{reasoning} sehingga efek masing-masing terhadap kepercayaan dan perilaku pengguna dapat diisolasi. Pendekatan ini sesuai untuk studi kuantitatif dengan rancangan faktor ganda (\textit{factorial design}) dan pengumpulan data perilaku melalui \textit{log} interaksi.
+
+    \item \textit{Usability study} \\
+    Pendekatan ini berfokus pada efektivitas dan efisiensi interaksi, menilai kemampuan pengguna dalam memahami \textit{reasoning}, serta menggunakan sistem dengan beban kognitif yang wajar. Biasanya, pendekatan ini melibatkan tugas eksplorasi dan umpan balik singkat mengenai kejelasan dan pengalaman penggunaan.
+
+    \item \textit{Survey} atau \textit{interactive feedback session} \\
+    Pendekatan ini menilai persepsi subjektif pengguna terhadap \textit{reasoning} dan antarmuka melalui skala Likert atau perbandingan antar kondisi. Pendekatan ini cocok sebagai pelengkap eksperimen untuk memperoleh data persepsi tambahan.
+\end{enumerate}
+
+\subsection{Analisis Penentuan Solusi}
+
+Perbandingan karakteristik antara tiga pendekatan utama tersebut ditunjukkan pada Tabel \ref{tbl:perbandingan-pendekatan}.
+
+\begin{table}[H]
+\centering
+\caption{Perbandingan pendekatan penelitian untuk studi transparansi AI}
+\label{tbl:perbandingan-pendekatan}
+\begin{tabular}{p{3.5cm} p{4.5cm} p{4.5cm}}
+\midrule
+\textbf{Pendekatan} & \textbf{Kelebihan (+)} & \textbf{Kekurangan (–)} \\ 
+\midrule
+\textit{Controlled experiment} &
+Kendali tinggi atas variabel; memungkinkan analisis kuantitatif dan pencatatan perilaku detail; mendukung replikasi. &
+Memerlukan pengembangan sistem eksperimen dan pengendalian konteks yang ketat. \\ 
+\midrule
+\textit{Usability study} &
+Dapat mengevaluasi keterpahaman, kemudahan interaksi, dan beban kognitif pengguna. &
+Data cenderung lebih kualitatif; hasil sangat bergantung pada konteks tugas dan interpretasi peneliti. \\ 
+\midrule
+\textit{Survey / interactive feedback} &
+Dapat dilakukan dengan cepat pada banyak responden; efektif untuk mengumpulkan penilaian persepsi. &
+Tidak merekam perilaku aktual; sulit untuk menilai hubungan sebab-akibat antar variabel. \\ 
+\midrule
+\end{tabular}
+\end{table}
+
+Dengan mempertimbangkan tujuan penelitian ini, yaitu menguji pengaruh variasi konten dan tampilan \textit{reasoning} terhadap kepercayaan dan perilaku pengguna, pendekatan \textit{controlled experiment} dipilih sebagai metode utama.
+
+Pendekatan ini memungkinkan peneliti untuk:
+\begin{enumerate}
+    \item Memanipulasi konten \textit{reasoning} (\textit{faithful} dan \textit{persuasive}) serta tampilan \textit{reasoning} (\textit{visible}, \textit{reveal}, \textit{placeholder}, tanpa \textit{reasoning}) secara sistematis.
+    \item Mengukur persepsi kepercayaan, transparansi, dan keterpahaman dengan skala Likert dan penilaian \textit{pairwise}.
+    \item Merekam perilaku eksploratif pengguna melalui \textit{log} interaksi yang terstruktur.
+\end{enumerate}
